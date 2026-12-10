@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.gb
+*.gbc
+*.sav
+*.srm
+.DS_Store

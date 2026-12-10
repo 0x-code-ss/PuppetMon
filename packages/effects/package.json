@@ -1,0 +1,10 @@
+{
+  "name": "@pocket-party/effects",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "yaml": "^2.8.2",
+    "zod": "^4.1.12"
+  }
+}
