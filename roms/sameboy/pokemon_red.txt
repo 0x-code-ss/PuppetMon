@@ -1,0 +1,27 @@
+Game: Pokémon Red (Game Boy)
+
+Emulator: SameBoy
+
+1. Force Bike Toggle
+
+- Viewer Trigger: Chat command !bike or 50 channel points
+
+- In-Game Result: The Bike Toggle instantly turns the player’s Bicycle on or off. The player moves faster when the bike is on and slower when it is off.
+
+- Conditions & Cooldowns: The Bike Toggle works outside in the overworld after the player has acquired the Bicycle. It does not work inside buildings, caves, battles or when a text box is open. The Bike Toggle has a cooldown of 60 seconds.
+
+2. Instant Wild Encounter
+
+- Viewer Trigger: Crowd Control button "Wild Ambush" (100 coins)
+
+- In-Game Result: The Wild Encounter starts a Pokémon battle immediately using the area’s encounter list. The Wild Encounter works even if the player is using a Repel.
+
+- Conditions & Cooldowns: The Wild Encounter works only while walking on routes, in caves or surfing where wild Pokémon can appear. It does not work in towns, Pokémon Centers, gyms or during battles. The Wild Encounter has a cooldown of 2 minutes.
+
+3. Shuffle Lead Pokémon
+
+- Viewer Trigger: Channel point redeem "Swap Lead" (150 points)
+
+- In-Game Result: The Shuffle Lead Pokémon swaps the Pokémon in the party with a healthy Pokémon from the rest of the team.
+
+- Conditions & Cooldowns: The Shuffle Lead Pokémon works only in the overworld when the player has at least two healthy Pokémon. It does not work during battles, in menus or during cutscenes. The Shuffle Lead Pokémon has a cooldown of 3 minutes.
