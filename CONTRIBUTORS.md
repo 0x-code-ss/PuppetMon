@@ -8,4 +8,4 @@
 | [@prakhar81980](https://github.com/prakhar81980) | Sceptile |
 
 | [@kejal7](https://github.com/kejal7) | Articuno |
-
+| [@epsilon-rbtcs](https://github.com/epsilon-rbtcs) — | Ho-Oh |
