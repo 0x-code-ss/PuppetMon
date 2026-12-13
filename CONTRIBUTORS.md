@@ -9,3 +9,4 @@
 
 | [@kejal7](https://github.com/kejal7) | Articuno |
 
+| [@adhyayanghosh1234-art](https://github.com/adhyayanghosh1234-art) | Mewtwo |
