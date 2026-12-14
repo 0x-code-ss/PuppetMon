@@ -3,7 +3,9 @@
 | Coldesy | Primeape |
 | [@buu789](https://github.com/buu789) | charizard |
 | Suddokusnake | Charizard |
+| [@nemetrix15](https://github.com/nemetrix15) — Ash Greninja|
 | [@sameergera-pro](https://github.com/sameergera-pro) | Pikachu |
 | [@prakhar81980](https://github.com/prakhar81980) | Sceptile |
 | [@kejal7](https://github.com/kejal7) | Articuno |
+
 
