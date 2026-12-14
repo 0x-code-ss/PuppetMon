@@ -3,6 +3,7 @@
 | Coldesy | Primeape |
 | [@buu789](https://github.com/buu789) | charizard |
 | Suddokusnake | Charizard |
+| Astinel-prime | pikachu |
 | [@aman13-oss](https://github.com/aman13-oss) | Pikachu |
 | [@NotAditya01](https://github.com/NotAditya01) | Charizard |
 | [@nemetrix15](https://github.com/nemetrix15) — Ash Greninja|
