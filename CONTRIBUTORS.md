@@ -12,7 +12,6 @@
 | [@kejal7](https://github.com/kejal7) | Articuno |
 | [@vedanshsaxena23](https://github.com/vedanshsaxena23) | Greninja |
 | [@NITISH-027](https://github.com/NITISH-027) | Charizard |
+| [@thevidhipandey](https://github.com/thevidhipandey) | Pikachu |
 - **Pravin G** ([@PRAVIN-952006](https://github.com/PRAVIN-952006))
 | [@thenix09](https://github.com/thenix09) | Pikachu |
-
-
