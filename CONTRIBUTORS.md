@@ -16,3 +16,4 @@
 | [@thenix09](https://github.com/thenix09) | Pikachu |
 
 
+| [@sauravkrsingh19](https://github.com/sauravkrsingh19) | Gengar |
