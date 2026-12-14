@@ -15,5 +15,6 @@
 | [@NITISH-027](https://github.com/NITISH-027) | Charizard |
 - **Pravin G** ([@PRAVIN-952006](https://github.com/PRAVIN-952006))
 | [@thenix09](https://github.com/thenix09) | Pikachu |
+| [@yhimanshi](https://github.com/yhimanshi) | Pickachu |
 
 
