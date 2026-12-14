@@ -17,3 +17,4 @@
 | [@thenix09](https://github.com/thenix09) | Pikachu |
 
 
+| [@yugpatni2612-bit](https://github.com/yugpatni2612-bit) | Charizard |
