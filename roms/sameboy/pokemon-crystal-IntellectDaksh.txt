@@ -1,0 +1,23 @@
+Game: Pokemon Crystal (Game Boy Color)
+Emulator: SameBoy
+Author: IntellectDaksh
+
+=== Effect 1: Metronome Roulette ===
+Viewer Trigger: !metronome (Chat command or 250 Channel Points)
+In-Game Result: Forces the player's active Pokemon to replace its next selected move with Metronome, triggering a completely random move across the entire Gen 2 move pool (which could be Splash, Self-Destruct, or Hyper Beam).
+Conditions & Cooldowns: Allowed only during active trainer or wild battles while the player is on the Fight/Move menu; disabled on title screen, overworld, and Link battles. Global cooldown: 90 seconds; per-viewer cooldown: 5 minutes.
+
+=== Effect 2: Ice Floor Physics ===
+Viewer Trigger: !slip (Chat command or 200 Channel Points)
+In-Game Result: Temporarily applies Ice Path sliding behavior to the current overworld tile grid for 15 seconds, causing every directional step to slide until hitting an obstacle or wall.
+Conditions & Cooldowns: Allowed only in the overworld (routes, towns, dungeons) when no cutscene, menu, or dialogue box is open; disabled inside Pokemon Centers and during battles. Global cooldown: 120 seconds.
+
+=== Effect 3: Reverse Type Chart ===
+Viewer Trigger: !invert (Chat command or 500 Channel Points)
+In-Game Result: Inverts type-effectiveness multipliers for the next 3 turns of battle (super-effective becomes not-very-effective, and vice versa; immunities become 1x neutral).
+Conditions & Cooldowns: Allowed only at the start of a battle turn before move resolution; disabled against Gym Leaders/Elite Four if already active. Global cooldown: 180 seconds; max 1 active inversion per battle.
+
+=== Effect 4: Miracle Berry Drop ===
+Viewer Trigger: !heal (Chat command or 300 Channel Points)
+In-Game Result: Cures any major status condition (Burn, Paralysis, Poison, Sleep, Freeze) on the player's lead Pokemon and restores 25% of its max HP with a sparkle animation.
+Conditions & Cooldowns: Allowed during battle or overworld when the lead Pokemon has < 100% HP or an active status condition; disabled if lead Pokemon is fainted. Global cooldown: 120 seconds.
