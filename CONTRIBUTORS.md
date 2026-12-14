@@ -10,6 +10,7 @@
 | [@sameergera-pro](https://github.com/sameergera-pro) | Pikachu |
 | [@prakhar81980](https://github.com/prakhar81980) | Sceptile |
 | [@kejal7](https://github.com/kejal7) | Articuno |
+| [@Aarav471471](https://github.com/Aarav471471) | Mew |
 | [@vedanshsaxena23](https://github.com/vedanshsaxena23) | Greninja |
 | [@NITISH-027](https://github.com/NITISH-027) | Charizard |
 - **Pravin G** ([@PRAVIN-952006](https://github.com/PRAVIN-952006))
