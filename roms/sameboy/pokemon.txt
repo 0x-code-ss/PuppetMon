@@ -1,36 +1,63 @@
-# Pokemon Crowd Control Effect Ideas
+STREAM EFFECT PROPOSALS: POKEMON (Game Boy, SameBoy)
+Author: novaris08
 
-Here are three ideas that could make Pokémon streams more fun by letting viewers help the player or make things a little harder.
+=====================================================
+EFFECT 1: DOUBLE OR NOTHING HP
+=====================================================
+Viewer Trigger:
+  Chat command !doublehp, or the "Double HP" button in the Crowd Control menu.
 
-## 1. Quick Heal
+In-Game Result:
+  The current HP of the player's lead Pokemon is doubled, capped at its maximum HP.
+  The HP bar visibly fills up mid-fight, which can rescue a losing battle.
 
-**Viewer Trigger:** A viewer types `!heal` in chat.
+Conditions & Cooldowns:
+  - Only allowed during a battle, and only if the lead Pokemon has not fainted.
+  - Not allowed on the title screen, in menus, or during dialogue.
+  - Global cooldown: 60 seconds. Per-viewer cooldown: 5 minutes.
 
-**In-Game Result:** The player's current Pokémon gets fully healed, which could save them from losing a close battle.
+=====================================================
+EFFECT 2: SURPRISE POISON
+=====================================================
+Viewer Trigger:
+  Chat command !poison, or the "Poison Lead" button in the Crowd Control menu.
 
-**Conditions & Cooldowns:**
-- Can only be used when the player has an active Pokémon.
-- Cannot be triggered on the title screen.
-- Cooldown: 60 seconds.
+In-Game Result:
+  The lead Pokemon is poisoned mid-fight and loses HP each turn,
+  forcing the streamer to rush the battle or find an Antidote.
 
-## 2. Poison Prank
+Conditions & Cooldowns:
+  - Only allowed during a battle, and only if the lead Pokemon has no
+    status condition already and has not fainted.
+  - Not allowed on the title screen, in menus, or during dialogue.
+  - Global cooldown: 90 seconds. Per-viewer cooldown: 10 minutes.
 
-**Viewer Trigger:** A viewer types `!poison` in chat.
+=====================================================
+EFFECT 3: WILD ENCOUNTER AMBUSH
+=====================================================
+Viewer Trigger:
+  Chat command !wild, or the "Spawn Wild Pokemon" button in the Crowd Control menu.
 
-**In-Game Result:** The player's active Pokémon gets poisoned, making the next few turns a bit more difficult.
+In-Game Result:
+  A random wild battle starts immediately, even in the middle of a
+  route or cave, interrupting whatever the streamer was doing.
 
-**Conditions & Cooldowns:**
-- Can only be triggered during a battle.
-- Cannot be used if the Pokémon already has a status condition.
-- Cooldown: 90 seconds.
+Conditions & Cooldowns:
+  - Only allowed while the player is walking in the overworld.
+  - Not allowed during battles, menus, dialogue, cutscenes, or on the title screen.
+  - Global cooldown: 120 seconds. Per-viewer cooldown: 10 minutes.
 
-## 3. Surprise Encounter
+=====================================================
+EFFECT 4: PP DRAIN
+=====================================================
+Viewer Trigger:
+  Chat command !drainpp, or the "Drain PP" button in the Crowd Control menu.
 
-**Viewer Trigger:** A viewer types `!wild` in chat.
+In-Game Result:
+  One random move of the lead Pokemon drops to 1 PP,
+  so the streamer's favourite attack may run out at a bad moment.
 
-**In-Game Result:** A random wild Pokémon suddenly appears, catching the player off guard and possibly interrupting their exploration.
-
-**Conditions & Cooldowns:**
-- Can only be used in areas where wild Pokémon normally appear.
-- Cannot be triggered during an existing battle or while a menu is open.
-- Cooldown: 120 seconds.
+Conditions & Cooldowns:
+  - Allowed in the overworld or in battle, but not on the title screen or during dialogue.
+  - Only if the chosen move has more than 1 PP.
+  - Global cooldown: 90 seconds. Per-viewer cooldown: 10 minutes.
