@@ -3,6 +3,10 @@
 | Coldesy | Primeape |
 | [@buu789](https://github.com/buu789) | charizard |
 | Suddokusnake | Charizard |
+| [@mahak01garg](https://github.com/mahak01garg) | Pikachu |
+| [@sameergera-pro](https://github.com/sameergera-pro) | Pikachu |
+| [@prakhar81980](https://github.com/prakhar81980) | Sceptile |
+| [@kejal7](https://github.com/kejal7) | Articuno |
 | Astinel-prime | pikachu |
 | [@aman13-oss](https://github.com/aman13-oss) | Pikachu |
 | [@NotAditya01](https://github.com/NotAditya01) | Charizard |
