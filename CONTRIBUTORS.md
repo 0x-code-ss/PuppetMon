@@ -7,7 +7,7 @@
 | [@sameergera-pro](https://github.com/sameergera-pro) | Pikachu |
 | [@prakhar81980](https://github.com/prakhar81980) | Sceptile |
 | [@kejal7](https://github.com/kejal7) | Articuno |
-| [@epsilon-rbtcs](https://github.com/epsilon-rbtcs) — | Ho-Oh |
+| [@epsilon-rbtcs](https://github.com/epsilon-rbtcs) | Ho-Oh |
 | [SHASHWAT2208](https://github.com/SHASHWAT2208)| Pikachu|
 | [@striktacular](https://github.com/striktacular) | Favorite Pokémon: Aron|
 | Astinel-prime | pikachu |
