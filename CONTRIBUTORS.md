@@ -29,3 +29,4 @@
 | [@novaris08](https://github.com/novaris08) | Pikachu |
 
 
+| [@yugkartik007](https://github.com/yugkartik007) | Mewtwo |
