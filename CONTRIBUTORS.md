@@ -8,11 +8,11 @@
 | [@prakhar81980](https://github.com/prakhar81980) | Sceptile |
 | [@kejal7](https://github.com/kejal7) | Articuno |
 | [SHASHWAT2208](https://github.com/SHASHWAT2208)| Pikachu|
-- [@striktacular](https://github.com/striktacular) — Favorite Pokémon: Aron
+| [@striktacular](https://github.com/striktacular) | Favorite Pokémon: Aron|
 | Astinel-prime | pikachu |
 | [@aman13-oss](https://github.com/aman13-oss) | Pikachu |
 | [@NotAditya01](https://github.com/NotAditya01) | Charizard |
-| [@nemetrix15](https://github.com/nemetrix15) — Ash Greninja|
+| [@nemetrix15](https://github.com/nemetrix15) | Ash Greninja|
 | [@sameergera-pro](https://github.com/sameergera-pro) | Pikachu |
 | [@prakhar81980](https://github.com/prakhar81980) | Sceptile |
 | [@kejal7](https://github.com/kejal7) | Articuno |
