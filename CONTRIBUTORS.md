@@ -21,6 +21,7 @@
 | [@Aarav471471](https://github.com/Aarav471471) | Mew |
 | [@vedanshsaxena23](https://github.com/vedanshsaxena23) | Greninja |
 | [@NITISH-027](https://github.com/NITISH-027) | Charizard |
+| [@iampranshusethi](https://github.com/iampranshusethi) | Charizard |
 | [@thenix09](https://github.com/thenix09) | Pikachu |
 | [basumataryarman2-dotcom](https://github.com/basumataryarman2-dotcom)| Krookodile |
 | [@ValaJay7](https://github.com/ValaJay7) | Blastoise |
