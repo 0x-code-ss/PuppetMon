@@ -14,7 +14,7 @@ Effect 1: MAX VOLTORB RAMJAM
 Effect 2: DUSK BALL SIGHT
 ============================================================
 - Viewer Trigger: Chat command `!duskball` or redeeming the "Dusk Sight" channel point reward.
-- In-Game Result: Diminshes all ambient board lighting for 15 seconds, hiding the bottom lanes and flipper positions behind a shadow overlay, forcing the streamer to play from memory.
+- In-Game Result: Diminishes all ambient board lighting for 15 seconds, hiding the bottom lanes and flipper positions behind a shadow overlay, forcing the streamer to play from memory.
 - Conditions & Cooldowns: Allowed anytime during active ball time; disabled on the title screen and in the Pokedex menu. Global cooldown of 90 seconds; cannot stack while already active.
 
 ============================================================
