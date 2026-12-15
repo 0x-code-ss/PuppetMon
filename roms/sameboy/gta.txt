@@ -1,0 +1,19 @@
+As GTA 6 just came, I thought why not take it's predecessor and first ancestor GTA for this
+Game - Grand Theft Auto
+Game Boy Color
+Same Boy 
+
+Effect -1: MAX WANTED 
+Viewer Trigger: #MAXWANTED
+In Game Result: when viewers trigger this, the player becomes max wanted with 5 stars and the whole police department goes all out against him/her
+Cooldown: 10 minutes
+
+Effect -2: EXPLODE VEHICLE
+Viewer Trigger: #EXPLODE
+In Game Result: when viewers trigger this, the vehicle in which player is currently explodes
+Cooldown: 10 minutes
+
+Effect-3: All GUNS
+Viewer Triiger: #ALLGUNS
+In Game Result: every npc brings out their guns and starts fighting the player for like 5 minutes while the player's weapon control gets snatched and he can only run away
+Cooldown: 15 minutes
