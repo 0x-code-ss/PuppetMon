@@ -17,3 +17,4 @@
 | [@thenix09](https://github.com/thenix09) | Pikachu |
 
 
+| [@ValaJay7](https://github.com/ValaJay7) | Blastoise |
