@@ -27,6 +27,4 @@
 | [basumataryarman2-dotcom](https://github.com/basumataryarman2-dotcom)| Krookodile |
 | [@ValaJay7](https://github.com/ValaJay7) | Blastoise |
 | [@novaris08](https://github.com/novaris08) | Pikachu |
-
-
 | [@yugkartik007](https://github.com/yugkartik007) | Mewtwo |
