@@ -21,3 +21,4 @@
 | [@thenix09](https://github.com/thenix09) | Pikachu |
 | [basumataryarman2-dotcom](https://github.com/basumataryarman2-dotcom)| Krookodile |
 
+| [@ValaJay7](https://github.com/ValaJay7) | Blastoise |
