@@ -29,3 +29,5 @@
 | [@novaris08](https://github.com/novaris08) | Pikachu |
 
 
+
+- [@Subham-531](https://github.com/Subham-531) — Favorite Pokémon: Pikachu
