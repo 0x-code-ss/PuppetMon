@@ -28,6 +28,7 @@
 | [@NITISH-027](https://github.com/NITISH-027) | Charizard |
 | [@iampranshusethi](https://github.com/iampranshusethi) | Charizard |
 | [@thenix09](https://github.com/thenix09) | Pikachu |
+| [@sauravkrsingh19](https://github.com/sauravkrsingh19) | Gengar |
 | [basumataryarman2-dotcom](https://github.com/basumataryarman2-dotcom)| Krookodile |
 | [@ValaJay7](https://github.com/ValaJay7) | Blastoise |
 | [@novaris08](https://github.com/novaris08) | Pikachu |
