@@ -19,6 +19,7 @@
 | [@sameergera-pro](https://github.com/sameergera-pro) | Pikachu |
 | [@prakhar81980](https://github.com/prakhar81980) | Sceptile |
 | [@kejal7](https://github.com/kejal7) | Articuno |
+| [@tejasv01](https://github.com/tejasv01) | Psyduck |
 | [@Aarav471471](https://github.com/Aarav471471) | Mew |
 | [@vedanshsaxena23](https://github.com/vedanshsaxena23) | Greninja |
 | [@NITISH-027](https://github.com/NITISH-027) | Charizard |
