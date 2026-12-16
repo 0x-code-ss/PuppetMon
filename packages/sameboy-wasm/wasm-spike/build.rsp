@@ -22,7 +22,13 @@
 ../../sameboy/Core/timing.c
 ../../sameboy/Core/workboy.c
 --no-entry
--sEXPORTED_FUNCTIONS=_GB_alloc,_GB_init,_GB_run,_GB_free,_GB_dealloc
+../wrapper.c
+-sEXPORTED_FUNCTIONS=_sb_create,_sb_destroy,_sb_get_last_error,_sb_load_rom,_malloc,_free
+-sEXPORTED_RUNTIME_METHODS=HEAPU8,UTF8ToString
+-sINITIAL_MEMORY=33554432
+-sALLOW_MEMORY_GROWTH
+-sMODULARIZE
+-O2
 -sEXPORT_ES6
 -o
 dist/sameboy.js
