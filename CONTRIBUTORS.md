@@ -28,5 +28,7 @@
 | [@ValaJay7](https://github.com/ValaJay7) | Blastoise |
 | [@novaris08](https://github.com/novaris08) | Pikachu |
 | [@hritikaaaaa](https://github.com/hritikaaaaa) | Mewtwo |
+| [@shloksangwan](https://github.com/shloksangwan) | Pikachu |
+
 
 
