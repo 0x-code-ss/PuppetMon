@@ -37,3 +37,4 @@
 | [@shloksangwan](https://github.com/shloksangwan) | Pikachu |
 | [@mann126](https://github.com/mann126) | Infernape |
 | [@yugkartik007](https://github.com/yugkartik007) | Mewtwo |
+| [@parvarh26](https://github.com/parvarh26) | Charizard |
