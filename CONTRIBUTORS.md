@@ -28,5 +28,4 @@
 | [@ValaJay7](https://github.com/ValaJay7) | Blastoise |
 | [@novaris08](https://github.com/novaris08) | Pikachu |
 | [@shloksangwan](https://github.com/shloksangwan) | Pikachu |
-| [@mann126](https://github.com/mann126) | Infernape
-
+| [@mann126](https://github.com/mann126) | Infernape |
