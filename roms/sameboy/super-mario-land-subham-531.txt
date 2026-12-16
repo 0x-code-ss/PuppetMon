@@ -1,0 +1,22 @@
+Super Mario Land - Crowd Control Stream Effects Proposal
+Author: Subham-531
+
+Effect 1: Reverse Controls
+Viewer Trigger: Viewers press the "Reverse Controls" button or type !reverse in chat.
+In-Game Result: Mario's left and right movement is swapped for 10 seconds, so pressing right makes him walk left.
+Conditions & Cooldowns: Only during normal gameplay, not on the title screen or during a boss fight. 60 second cooldown.
+
+Effect 2: Shell Surprise
+Viewer Trigger: Viewers press the "Shell Surprise" button or type !shell in chat.
+In-Game Result: A Koopa shell spawns in front of Mario and slides towards him, forcing a quick jump.
+Conditions & Cooldowns: Only when Mario is on solid ground. Maximum 3 shells per level, 45 second cooldown.
+
+Effect 3: Power-Up Swap
+Viewer Trigger: Viewers press the "Power-Up Swap" button or type !swap in chat.
+In-Game Result: Mario's current power-up is removed if he has one, or he gains a Super Mushroom if he is small.
+Conditions & Cooldowns: Not allowed in the first 10 seconds of a level. 90 second cooldown.
+
+Effect 4: Coin Rain
+Viewer Trigger: Viewers press the "Coin Rain" button or type !coins in chat.
+In-Game Result: Five coins appear in an arc above Mario for him to collect quickly before they disappear in 5 seconds.
+Conditions & Cooldowns: Only during normal gameplay. 120 second cooldown so it stays a bonus, not a farm.
