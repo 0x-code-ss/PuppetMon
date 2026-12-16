@@ -49,3 +49,55 @@ input:disabled {
 [role="alert"] {
   color: #ffb3ac;
 }
+
+main:has(canvas) {
+  max-width: 40rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+body:has(canvas) {
+  padding-block: 2rem;
+}
+label[hidden] {
+  display: none;
+}
+.display {
+  margin-block: 1rem;
+  border: 6px solid #080f17;
+  background: #080f17;
+}
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+}
+canvas:focus-visible {
+  outline: 2px solid #93eed1;
+  outline-offset: 3px;
+}
+.screen-info,
+#controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.screen-info {
+  font-family: monospace;
+}
+#controls {
+  margin-block: 1.2rem;
+  padding-block: 1rem;
+  border-block: 1px solid #46586b;
+  font-size: 0.9rem;
+}
+kbd {
+  padding: 0.15rem 0.3rem;
+  color: #fff;
+  background: #101822;
+  border-bottom: 2px solid #688098;
+}
+[role="status"] {
+  overflow-wrap: anywhere;
+}

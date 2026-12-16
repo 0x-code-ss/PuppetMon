@@ -29,8 +29,13 @@ test("the wrapper releases its console and rejects stale handles", async ({
   expect(result.exports).toEqual([
     "_sb_create",
     "_sb_destroy",
+    "_sb_frame",
+    "_sb_frame_rate",
     "_sb_get_last_error",
+    "_sb_height",
     "_sb_load_rom",
+    "_sb_set_key",
+    "_sb_width",
   ]);
   expect(result.first).toBeTruthy();
   expect(result.second).toBeTruthy();
