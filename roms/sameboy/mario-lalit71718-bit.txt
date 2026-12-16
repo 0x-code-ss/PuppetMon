@@ -1,0 +1,16 @@
+Game: Super Mario Land 2: 6 Golden Coins
+
+Effect 1: MOOn jump 
+Viwer Trigger: moonjump in chat or 200 channel points
+In game result: Lowers gravity for 15 seconds so Mario jumps super high and floats across big gaps
+Conditions and Cooldown: only works inside a level(disabled on map or pause s creen). 1 minute cooldown, doesnt stack with jump effects.
+
+Effect 2: Force Srink
+Viewer Trigger : srink in chat or 50 bits
+In-game result : Removes Mario's current power-up(Mushroom, Fire, or carrot ) and turns him back into small Mario right away.
+Conditions and cooldown: can't be used if Mario is already small or in the middle of dying. 90 secs cooldown, plus a 15 secs safe window when a level starts.
+
+Effect 3: Coin Tax
+Viewer Trigger :cointax in chat or 100 channel points
+In-game result :Takes away 20 coins from Mario's current total (stops at 0 so it doesnt go negative).
+Conditions and cooldown: :Only works during active gameplay, disabled on the end-of-level score screen. 45 second cooldown.
