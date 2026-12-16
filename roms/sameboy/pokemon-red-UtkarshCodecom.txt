@@ -1,0 +1,28 @@
+Game: Pokemon Red (1996)
+Platform: Game Boy
+Emulator: SameBoy
+Contributor: UtkarshCodecom
+
+Effect 1: Team Rocket Toll
+- Viewer Trigger: !rocket in chat
+- In-Game Result: Team Rocket "robs" the player. They lose 5% of their money, up to 1000 at most.
+- Conditions: Only while walking around. Not in battles, menus, shops or cutscenes. Does nothing if the player has less than 100 money.
+- Cooldown: 3 minutes.
+
+Effect 2: Lights Out
+- Viewer Trigger: !lightsout in chat
+- In-Game Result: The screen goes dark for 20 seconds, like Rock Tunnel without Flash. Then it goes back to normal.
+- Conditions: Only while walking around. Not inside Rock Tunnel, because it can already be dark. Ends early if a battle starts.
+- Cooldown: 2 minutes.
+
+Effect 3: Magikarp Moment
+- Viewer Trigger: !splash in chat
+- In-Game Result: The next move the player picks turns into Splash, so that turn is wasted. After that, all moves work normally again.
+- Conditions: Only in battle, while the player is choosing a move. Not when their Pokemon is below 25% HP. Once per battle.
+- Cooldown: 4 minutes.
+
+Effect 4: Oak's Gift
+- Viewer Trigger: !oak in chat
+- In-Game Result: Professor Oak helps out and the player gets 1 free Poke Ball.
+- Conditions: Only while walking around, after the player has got the Pokedex. Does nothing if there is no space in the bag.
+- Cooldown: 5 minutes.
