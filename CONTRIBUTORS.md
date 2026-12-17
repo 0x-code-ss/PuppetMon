@@ -7,6 +7,7 @@
 | [@sameergera-pro](https://github.com/sameergera-pro) | Pikachu |
 | [@prakhar81980](https://github.com/prakhar81980) | Sceptile |
 | [@kejal7](https://github.com/kejal7) | Articuno |
+| [@nitishgautam48](https://github.com/nitishgautam48) | Pikachu |
 | [@bamanjaynil](https://github.com/bamanjaynil) | Gengar |
 | [@Sanjai-Gopal](https://github.com/Sanjai-Gopal) | Lucario |
 | [@envyxz](https://github.com/envyxz) | Cinderace |
