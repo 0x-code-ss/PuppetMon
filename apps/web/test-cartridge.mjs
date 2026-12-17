@@ -1,10 +1,23 @@
+export function computeHeaderChecksum(rom) {
+  let checksum = 0;
+  for (let i = 0x134; i <= 0x14c; i++) {
+    checksum = (checksum - rom[i] - 1) & 0xff;
+  }
+  rom[0x14d] = checksum;
+  return rom;
+}
+
 // Original ROM-only cartridge. No game or boot ROM files are required.
 // The joypad's eight bits drive SCX, so the marker at x=144 moves by
 // a different number of pixels for each physical Game Boy button.
-export function testCartridge() {
+export function testCartridge({
+  name = "Summit.gb",
+  cgbFlag = 0x00,
+} = {}) {
   const rom = Buffer.alloc(32768);
   rom.set([0xc3, 0x50, 0x01], 0x100); // JP $0150
-  rom[0x14d] = 0xe7;
+  rom[0x143] = cgbFlag;
+  computeHeaderChecksum(rom);
   rom.set(
     [
       0xf3, // DI
@@ -152,7 +165,56 @@ export function testCartridge() {
       rom[0x3800 + y * 32 + x] = id;
     }
   return {
-    name: "Summit.gb",
+    name,
+    mimeType: "application/octet-stream",
+    buffer: rom,
+  };
+}
+
+// Frame-advancing ROM: shifts a dark vertical stripe across the top scanline
+// by 1 pixel per VBlank frame (x = 1..99), enabling Pause/Resume/Reset tests.
+export function counterCartridge({ name = "Counter.gb", cgbFlag = 0x00 } = {}) {
+  const rom = Buffer.alloc(32768);
+  rom.set([0xc3, 0x50, 0x01], 0x100); // JP $0150
+  rom[0x143] = cgbFlag;
+  computeHeaderChecksum(rom);
+
+  const code = [
+    0xf3, // DI
+    // Wait VBlank before turning LCD off
+    0xf0, 0x44, 0xfe, 144, 0x38, 0xfa,
+    0xaf, 0xe0, 0x40, // LCD off
+    // Tile 0 (blank) at $8000..$800F
+    0x21, 0x00, 0x80, 0x06, 0x10, 0xaf, 0x22, 0x05, 0x20, 0xfc,
+    // Tile 1 (solid dark) at $8010..$801F
+    0x06, 0x10, 0x3e, 0xff, 0x22, 0x05, 0x20, 0xfc,
+    // Clear top BG map row $9800..$981F
+    0x21, 0x00, 0x98, 0x06, 0x20, 0xaf, 0x22, 0x05, 0x20, 0xfc,
+    // Put tile 1 at $9800
+    0x3e, 0x01, 0xea, 0x00, 0x98,
+    // DMG palette + LCD on
+    0x3e, 0xe4, 0xe0, 0x47,
+    0x3e, 0x91, 0xe0, 0x40,
+    // C = 1
+    0x0e, 0x01,
+  ];
+  const loopOffset = 0x150 + code.length;
+  code.push(
+    // Wait for active scan (LY < 144)
+    0xf0, 0x44, 0xfe, 144, 0x30, 0xfa,
+    // Wait for VBlank (LY >= 144)
+    0xf0, 0x44, 0xfe, 144, 0x38, 0xfa,
+    // SCX = (256 - C) & 0xFF
+    0x79, 0x2f, 0x3c, 0xe0, 0x43,
+    // C++; if (C >= 100) C = 1
+    0x0c, 0x79, 0xfe, 100, 0x38, 0x02, 0x0e, 0x01,
+    // JP loopOffset
+    0xc3, loopOffset & 0xff, (loopOffset >> 8) & 0xff,
+  );
+  rom.set(code, 0x150);
+
+  return {
+    name,
     mimeType: "application/octet-stream",
     buffer: rom,
   };

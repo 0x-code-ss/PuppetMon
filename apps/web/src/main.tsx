@@ -125,7 +125,11 @@ function RomPicker() {
       ) : (
         <p role="status">{busy ? "Reading cartridge…" : status}</p>
       )}
-      {loaded && <button onClick={unload}>Unload ROM</button>}
+      {loaded && (
+        <button type="button" onClick={unload}>
+          Unload ROM
+        </button>
+      )}
     </>
   );
 }
