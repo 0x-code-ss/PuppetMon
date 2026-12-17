@@ -9,3 +9,4 @@ coverage/
 *.sav
 *.srm
 .DS_Store
+test-results/

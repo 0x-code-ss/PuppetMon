@@ -7,18 +7,47 @@
 | [@sameergera-pro](https://github.com/sameergera-pro) | Pikachu |
 | [@prakhar81980](https://github.com/prakhar81980) | Sceptile |
 | [@kejal7](https://github.com/kejal7) | Articuno |
+| [@Aasritha6](https://github.com/Aasritha6) | Eevee |
+| [@nitishgautam48](https://github.com/nitishgautam48) | Pikachu |
+| [@bamanjaynil](https://github.com/bamanjaynil) | Gengar |
+| [@Sanjai-Gopal](https://github.com/Sanjai-Gopal) | Lucario |
+| [@envyxz](https://github.com/envyxz) | Cinderace |
+| [@VyomVyas4765](https://github.com/VyomVyas4765) | Salamence |
+| [@adhyayanghosh1234-art](https://github.com/adhyayanghosh1234-art) | Mewtwo |
+| [@epsilon-rbtcs](https://github.com/epsilon-rbtcs) | Ho-Oh |
+| [SHASHWAT2208](https://github.com/SHASHWAT2208)| Pikachu|
+| [@striktacular](https://github.com/striktacular) | Favorite Pokémon: Aron|
 | Astinel-prime | pikachu |
 | [@aman13-oss](https://github.com/aman13-oss) | Pikachu |
 | [@NotAditya01](https://github.com/NotAditya01) | Charizard |
-| [@nemetrix15](https://github.com/nemetrix15) — Ash Greninja|
+| [@nemetrix15](https://github.com/nemetrix15) | Ash Greninja|
 | [@sameergera-pro](https://github.com/sameergera-pro) | Pikachu |
 | [@prakhar81980](https://github.com/prakhar81980) | Sceptile |
 | [@kejal7](https://github.com/kejal7) | Articuno |
+| [@tejasv01](https://github.com/tejasv01) | Psyduck |
 | [@Aarav471471](https://github.com/Aarav471471) | Mew |
 | [@vedanshsaxena23](https://github.com/vedanshsaxena23) | Greninja |
 | [@NITISH-027](https://github.com/NITISH-027) | Charizard |
+| [@thevidhipandey](https://github.com/thevidhipandey) | Pikachu |
+| [@Pranay207](https://github.com/Pranay207) | Pikachu |
 - **Pravin G** ([@PRAVIN-952006](https://github.com/PRAVIN-952006))
+| [@iampranshusethi](https://github.com/iampranshusethi) | Charizard |
 | [@thenix09](https://github.com/thenix09) | Pikachu |
 | [@yhimanshi](https://github.com/yhimanshi) | Pickachu |
-
-
+| [@kumarilakshita](https://github.com/kumarilakshita) | Eevee |
+| [@pdmakwana2010](https://github.com/pdmakwana2010) |Mewtwo|
+| [@yugpatni2612-bit](https://github.com/yugpatni2612-bit) | Charizard |
+| [@prashant2007-wq](https://github.com/prashant2007-wq) | Pikachu |
+| [@sauravkrsingh19](https://github.com/sauravkrsingh19) | Gengar |
+| [basumataryarman2-dotcom](https://github.com/basumataryarman2-dotcom)| Krookodile |
+| [@ValaJay7](https://github.com/ValaJay7) | Blastoise |
+| [@novaris08](https://github.com/novaris08) | Pikachu |
+| [@UtkarshCodecom](https://github.com/UtkarshCodecom) | Mewtwo |
+| [@iec2026041-dot](https://github.com/iec2026041-dot) | Charizard |
+| [@Subham-531](https://github.com/Subham-531) | Pikachu |
+| [@Anugrahsharma72](https://github.com/Anugrahsharma72) |Darkrai|
+| [@shloksangwan](https://github.com/shloksangwan) | Pikachu |
+| [@mann126](https://github.com/mann126) | Infernape |
+| [@yugkartik007](https://github.com/yugkartik007) | Mewtwo |
+| [@parvarh26](https://github.com/parvarh26) | Charizard |
+| [@hritikaaaaa](https://github.com/hritikaaaaa) | Mewtwo |
