@@ -5,6 +5,9 @@
 static GB_gameboy_t *console;
 static uint32_t generation;
 static uint32_t *pixels;
+static uint64_t last_frame_ns;
+static uint8_t rom_cgb_flag;
+static GB_model_t detected_model = GB_MODEL_DMG_B;
 
 static uint32_t rgba(GB_gameboy_t *gb, uint8_t r, uint8_t g, uint8_t b)
 {
@@ -20,6 +23,49 @@ static bool ready(uint32_t handle)
 
 static const char *error = "";
 
+static bool is_supported_cart_type(uint8_t type)
+{
+    switch (type) {
+        case 0x00: case 0x01: case 0x02: case 0x03:
+        case 0x05: case 0x06:
+        case 0x08: case 0x09:
+        case 0x0B: case 0x0C: case 0x0D:
+        case 0x0F: case 0x10: case 0x11: case 0x12: case 0x13:
+        case 0x19: case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x1E:
+        case 0x22:
+        case 0xFC: case 0xFE: case 0xFF:
+            return true;
+        default:
+            return false;
+    }
+}
+
+static void init_console_state(void)
+{
+    const bool hw_cgb = GB_is_cgb(console);
+    const bool rom_cgb = (rom_cgb_flag & 0x80) != 0;
+
+    GB_set_rgb_encode_callback(console, rgba);
+    if (!hw_cgb || !rom_cgb) GB_set_palette(console, &GB_PALETTE_DMG);
+    if (pixels) GB_set_pixels_output(console, pixels);
+
+    // Start at the cartridge entry point without requiring a proprietary BIOS.
+    GB_registers_t *cpu = GB_get_registers(console);
+    cpu->pc = 0x100;
+    cpu->sp = 0xfffe;
+    cpu->af = hw_cgb ? 0x1180 : 0x01b0;
+    cpu->bc = hw_cgb ? 0x0000 : 0x0013;
+    cpu->de = hw_cgb ? 0xff56 : 0x00d8;
+    cpu->hl = hw_cgb ? 0x000d : 0x014d;
+    if (hw_cgb && !rom_cgb) {
+        GB_write_memory(console, 0xff4c, 0x04); // Lock KEY0 to DMG compatibility mode
+    }
+    GB_write_memory(console, 0xff50, 1);    // Unmap boot ROM
+    GB_write_memory(console, 0xff47, 0xfc); // Background palette
+    GB_write_memory(console, 0xff40, 0x91); // LCD on
+    last_frame_ns = 0;
+}
+
 uint32_t sb_create(void)
 {
     if (console) {
@@ -28,6 +74,9 @@ uint32_t sb_create(void)
     }
     console = GB_init(GB_alloc(), GB_MODEL_CGB_E);
     if (++generation == 0) generation++;
+    last_frame_ns = 0;
+    rom_cgb_flag = 0;
+    detected_model = GB_MODEL_DMG_B;
     error = "";
     return generation;
 }
@@ -39,6 +88,9 @@ void sb_destroy(uint32_t handle)
     free(pixels);
     pixels = NULL;
     console = NULL;
+    last_frame_ns = 0;
+    rom_cgb_flag = 0;
+    detected_model = GB_MODEL_DMG_B;
     error = "";
 }
 
@@ -60,12 +112,18 @@ int sb_load_rom(uint32_t handle, const uint8_t *data, size_t size)
     if (size < 32768 || size > 8388608) return reject("Expected a 32 KiB to 8 MiB ROM.");
 
     // The core copies the buffer and returns void. Validate the cartridge first.
+    if (!is_supported_cart_type(data[0x147])) {
+        return reject("Unsupported cartridge type in ROM header.");
+    }
+
     uint8_t code = data[0x148];
     size_t expected = 0;
     if (code <= 8) expected = 32768u << code;
     else if (code >= 0x52 && code <= 0x54) {
         const unsigned banks[] = {72, 80, 96};
         expected = banks[code - 0x52] * 16384u;
+    } else {
+        return reject("Unsupported ROM size code in cartridge header.");
     }
     if (size != expected) return reject("ROM size does not match the cartridge header.");
 
@@ -73,30 +131,70 @@ int sb_load_rom(uint32_t handle, const uint8_t *data, size_t size)
     for (size_t i = 0x134; i <= 0x14c; ++i) checksum -= data[i] + 1;
     if (checksum != data[0x14d]) return reject("Invalid ROM header checksum.");
 
-    GB_load_rom_from_buffer(console, data, size);
-    const bool color = (data[0x143] & 0x80) != 0;
-    GB_switch_model_and_reset(console, color ? GB_MODEL_CGB_E : GB_MODEL_DMG_B);
-    GB_set_rgb_encode_callback(console, rgba);
-    if (!color) GB_set_palette(console, &GB_PALETTE_DMG);
+    uint8_t cgb_flag = data[0x143];
+    if ((cgb_flag & 0x80) != 0 && cgb_flag != 0x80 && cgb_flag != 0xC0) {
+        return reject("Unsupported CGB flag in ROM header.");
+    }
 
-    // Start at the cartridge entry point without requiring a proprietary BIOS.
-    GB_registers_t *cpu = GB_get_registers(console);
-    cpu->pc = 0x100;
-    cpu->sp = 0xfffe;
-    cpu->af = color ? 0x1180 : 0x01b0;
-    cpu->bc = color ? 0 : 0x0013;
-    cpu->de = color ? 0xff56 : 0x00d8;
-    cpu->hl = color ? 0x000d : 0x014d;
-    GB_write_memory(console, 0xff50, 1);    // Unmap boot ROM
-    GB_write_memory(console, 0xff47, 0xfc); // Background palette
-    GB_write_memory(console, 0xff40, 0x91); // LCD on
+    rom_cgb_flag = cgb_flag;
+    detected_model = ((cgb_flag & 0x80) != 0) ? GB_MODEL_CGB_E : GB_MODEL_DMG_B;
+
+    GB_load_rom_from_buffer(console, data, size);
+    GB_switch_model_and_reset(console, detected_model);
 
     const size_t count = GB_get_screen_width(console) * GB_get_screen_height(console);
     uint32_t *output = calloc(count, sizeof(*output));
     if (!output) return reject("Could not allocate the display.");
-    GB_set_pixels_output(console, output);
     free(pixels);
     pixels = output;
+
+    init_console_state();
+    error = "";
+    return 1;
+}
+
+int sb_reset(uint32_t handle)
+{
+    if (!ready(handle)) return reject("The console is closed.");
+    GB_switch_model_and_reset(console, GB_get_model(console));
+    const size_t count = GB_get_screen_width(console) * GB_get_screen_height(console);
+    for (size_t i = 0; i < count; ++i) pixels[i] = 0xff000000u;
+    init_console_state();
+    error = "";
+    return 1;
+}
+
+int sb_model(uint32_t handle)
+{
+    return ready(handle) ? (int)GB_get_model(console) : 0;
+}
+
+int sb_detected_model(uint32_t handle)
+{
+    return ready(handle) ? (int)detected_model : 0;
+}
+
+int sb_is_cgb(uint32_t handle)
+{
+    return ready(handle) ? (GB_is_cgb(console) ? 1 : 0) : 0;
+}
+
+int sb_cgb_flag(uint32_t handle)
+{
+    return ready(handle) ? (int)rom_cgb_flag : -1;
+}
+
+int sb_set_model(uint32_t handle, uint32_t model)
+{
+    if (!ready(handle)) return reject("The console is closed.");
+    if (model != GB_MODEL_DMG_B && model != GB_MODEL_CGB_E) {
+        return reject("Unsupported Game Boy model.");
+    }
+    if (rom_cgb_flag == 0xC0 && model == GB_MODEL_DMG_B) {
+        return reject("CGB-only cartridges cannot run in DMG mode.");
+    }
+    GB_switch_model_and_reset(console, (GB_model_t)model);
+    init_console_state();
     error = "";
     return 1;
 }
@@ -116,10 +214,18 @@ double sb_frame_rate(uint32_t handle)
     return ready(handle) ? GB_get_usual_frame_rate(console) : 0;
 }
 
+double sb_frame_duration_ms(uint32_t handle)
+{
+    if (!ready(handle)) return 0;
+    if (last_frame_ns > 0) return (double)last_frame_ns / 1000000.0;
+    double rate = GB_get_usual_frame_rate(console);
+    return rate > 0 ? 1000.0 / rate : 0;
+}
+
 const uint32_t *sb_frame(uint32_t handle)
 {
     if (!ready(handle)) return NULL;
-    GB_run_frame(console);
+    last_frame_ns = GB_run_frame(console);
     return pixels;
 }
 

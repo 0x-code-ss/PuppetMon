@@ -43,6 +43,70 @@ input::file-selector-button {
   font-weight: 700;
   cursor: pointer;
 }
+button.secondary {
+  background: #2c3e52;
+  color: #f2f6f9;
+  border: 1px solid #4d647c;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid #93eed1;
+  outline-offset: 2px;
+}
+.model-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background: #131d29;
+  border: 1px solid #2b3c4e;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+}
+.model-badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.badge-label {
+  color: #cedae3;
+}
+.badge-pill {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #223548;
+  color: #93eed1;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.model-override {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.model-override label {
+  margin-top: 0;
+  font-size: 0.85rem;
+  color: #cedae3;
+}
+.model-override select {
+  background: #101822;
+  color: #f2f6f9;
+  border: 1px solid #4d647c;
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  font-size: 0.88rem;
+}
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
 input:disabled {
   opacity: 0.55;
 }
