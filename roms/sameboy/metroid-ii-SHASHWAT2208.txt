@@ -1,0 +1,48 @@
+METROID II: RETURN OF SAMUS — STREAM EFFECT PROPOSALS
+
+Emulator: SameBoy
+Game: Metroid II: Return of Samus (Game Boy)
+
+EFFECT 1: ENERGY DRAIN
+
+Viewer Trigger: Viewer redeems the !energy-drain command.
+
+In-Game Result: Samus loses 20 energy units, making exploration and combat more challenging.
+
+Conditions & Cooldowns:
+- Only allowed during active gameplay.
+- Cannot reduce energy below 1.
+- Disabled during transitions and the title screen.
+- Cooldown: 90 seconds.
+- Host can disable this effect.
+
+EFFECT 2: MISSILE BONUS
+
+Viewer Trigger: Viewer redeems the !missile-gift command.
+
+In-Game Result: Samus receives 5 additional missiles, helping her fight tougher enemies.
+
+Conditions & Cooldowns:
+- Only allowed during active gameplay.
+- Missile count cannot exceed the game's maximum capacity.
+- Disabled during boss transitions and cutscenes.
+- Cooldown: 120 seconds.
+- Host approval required.
+
+EFFECT 3: ENEMY AMBUSH
+
+Viewer Trigger: Viewer redeems the !ambush command.
+
+In-Game Result: A nearby eligible enemy is activated or respawned, creating an unexpected encounter for Samus.
+
+Conditions & Cooldowns:
+- Only allowed in an area where enemies can normally appear.
+- Cannot trigger during boss fights, transitions, or the title screen.
+- Must not spawn enemies inside walls or inaccessible areas.
+- Cooldown: 180 seconds.
+- Host approval required.
+
+SAFETY NOTES:
+- Effects should be applied at safe emulator frame boundaries.
+- All viewer-triggered effects must be validated by the game-effect system.
+- The streamer retains the ability to disable any effect.
