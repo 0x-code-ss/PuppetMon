@@ -1,0 +1,39 @@
+# PuppetMon Stream Chaos Proposal
+Game: Pokemon Pinball (Game Boy Color, 1999)
+Emulator: SameBoy
+Proposed by: Yug Singh (@yugkartik007)
+
+============================================================
+Effect 1: MAX VOLTORB RAMJAM
+============================================================
+- Viewer Trigger: Chat command `!ramjam` or clicking the "Ramjam" stream overlay button.
+- In-Game Result: The ball instantly launches upward across the board at max speed for 3 seconds, ignoring the flippers entirely. Great for smashing the ball into hard-to-reach areas (or straight down the drain if the streamer is unlucky).
+- Conditions & Cooldowns: Allowed only during active ball time (disabled on catch 'em mode cutscenes, pause menu, and bonus stages). Global cooldown of 120 seconds; per-viewer cooldown of 5 minutes.
+
+============================================================
+Effect 2: DUSK BALL SIGHT
+============================================================
+- Viewer Trigger: Chat command `!duskball` or redeeming the "Dusk Sight" channel point reward.
+- In-Game Result: Diminishes all ambient board lighting for 15 seconds, hiding the bottom lanes and flipper positions behind a shadow overlay, forcing the streamer to play from memory.
+- Conditions & Cooldowns: Allowed anytime during active ball time; disabled on the title screen and in the Pokedex menu. Global cooldown of 90 seconds; cannot stack while already active.
+
+============================================================
+Effect 3: WILD SPHEAL STAMPEDE
+============================================================
+- Viewer Trigger: Chat command `!stampede` or community hype-meter reaching 100% within 10 seconds.
+- In-Game Result: A herd of Spheal appears and rolls across the playfield for 8 seconds, bouncing the ball in random directions on contact. Chaos for chaos's sake, but can knock the ball into the outlanes if the streamer is careless.
+- Conditions & Cooldowns: Allowed only during active ball time in the Ruby or Sapphire field (disabled during ball save, multiball, and bonus stages). Global cooldown of 180 seconds; limited to 3 uses per game session.
+
+============================================================
+Effect 4: SHINY MAGIKARP FLIPPER LOCK
+============================================================
+- Viewer Trigger: Chat command `!magikarp` or clicking the "Splash Lock" interaction widget.
+- In-Game Result: Both flippers become temporarily "wet" and sluggish for 6 seconds — flipper response time is doubled, making precise saves nearly impossible.
+- Conditions & Cooldowns: Allowed only when the streamer has at least one ball in play (disabled between balls and on game-over screen). Global cooldown of 60 seconds; cannot stack while already active.
+
+============================================================
+Effect 5: MERCY BALL SAVE (Save the Run!)
+============================================================
+- Viewer Trigger: Chat command `!mercy` or redeeming the "Guardian Angel" channel point reward at max community tier.
+- In-Game Result: Instantly re-arms the ball saver for 20 seconds, giving the streamer a safety net after a near-drain. Does NOT stack with an already-active ball saver and awards no points.
+- Conditions & Cooldowns: Allowed only when the ball is in play and the ball saver is currently off. Global cooldown of 240 seconds; limited to 2 uses per game session.

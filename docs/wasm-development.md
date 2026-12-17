@@ -1,12 +1,12 @@
-# SameBoy WebAssembly build experiment
+# SameBoy WebAssembly ROM loader
 
 The Git submodule at `packages/sameboy` pins SameBoy v1.0.5 to
-`ea667ad79aa28409f034b1fd6da7304e1844750d`. The build uses Emscripten 4.0.23.
+`ea667ad79aa28409f034b1fd6da7304e1844750d`. The original build used Emscripten 4.0.23.
 
 ## Reproduce
 
 In an [emsdk](https://emscripten.org/docs/getting_started/downloads.html) shell with
-4.0.23 installed and activated, run these commands from the PuppetMon root.
+Emscripten installed and activated, run these commands from the PuppetMon root.
 
 ```sh
 git submodule update --init -- packages/sameboy
@@ -36,20 +36,29 @@ save_state.c  sgb.c     sm83_cpu.c  timing.c  workboy.c
 - `-DGB_VERSION=\"1.0.5\"` supplies the version string used by `save_state.c`.
 - `-DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_REWIND` follows the optional source exclusions in SameBoy's Makefile. `Core/gb.h` also disables cheat search.
 - `-DGB_DISABLE_TIMEKEEPING` skips host-side pacing while retaining emulated timing in `timing.c`.
-- `--no-entry` links without a C `main`. `-sEXPORTED_FUNCTIONS=_GB_alloc,_GB_init,_GB_run,_GB_free,_GB_dealloc` keeps the core reachable from the module, including the execution path through `GB_run`. All five declarations are in `Core/gb.h`.
-- `-sEXPORT_ES6 -o dist/sameboy.js` generates an ES module loader and its companion WebAssembly binary.
+- `../wrapper.c` keeps SameBoy structures private. The module exports
+  `_sb_create`, `_sb_destroy`, `_sb_load_rom` and `_sb_get_last_error`.
+  The picker uses `_malloc`, `_free`, `HEAPU8` and `UTF8ToString` for interop.
+- Each module owns one console. Creation returns a nonzero handle or zero on
+  failure. Loading returns 1 on success and 0 on rejection. Read the error
+  string before destroying the console. SameBoy copies the bytes during the
+  call, so the caller can immediately free the input buffer.
+- Vite serves the generated JS and Wasm from `wasm-spike/dist`. Rebuild
+  after changing C sources. Keep these files and all ROMs out of Git.
 
-## Result
+## Browser verification
 
-On Windows x64, `emcc` 4.0.23 compiled and linked the core with exit code 0
-and no diagnostics. Both `dist/sameboy.wasm` and `dist/sameboy.js` are
-generated locally and excluded by the repository's existing `dist/` rule.
-
-To verify the loader from the same directory with Node.js, run:
+After compiling, run from the repository root with Node 22.12 or newer.
 
 ```sh
-node --input-type=module -e "import load from './dist/sameboy.js'; const core = await load(); for (const name of ['_GB_alloc', '_GB_init', '_GB_run', '_GB_free', '_GB_dealloc']) if (typeof core[name] !== 'function') throw Error(name); console.log('SameBoy loaded. All five exports are present.');"
+npm install
+npx playwright install chromium
+npm test -w apps/web
+npm run dev -w apps/web
 ```
 
-The check printed `SameBoy loaded. All five exports are present.` It instantiates
-the module without running a game or requiring a ROM.
+Set `CHROMIUM_PATH` to use an existing Chromium executable instead.
+The tests generate a 32 KiB loop cartridge in memory, exercise stale handles,
+unload and reload, check file errors, and monitor requests during selection.
+The picker accepts .gb and .gbc files with matching cartridge sizes and valid
+header checksums. Loading does not start emulation or verify gameplay.
