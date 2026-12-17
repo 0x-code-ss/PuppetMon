@@ -1,0 +1,20 @@
+Game: Pokemon Red (Game Boy)
+By: hritikaaaaa
+
+1. Sleeping Beauty
+Trigger: viewer types !eye
+Result: the player's pokemon falls asleep so it can't attack for a few turns
+Conditions: only during battle and not if it's already sleeping
+Cooldown: 2 minutes
+
+2. Broke
+Trigger: viewer types !money
+Result: the player loses half of the money
+Conditions: only while walking and not in battles
+Cooldown: 5 minutes
+
+3. Free Nap (kind)
+Trigger: viewer types !nap
+Result: the player's whole team gets full health back
+Conditions: only when at least one pokemon is hurt
+Cooldown: 5 minutes
