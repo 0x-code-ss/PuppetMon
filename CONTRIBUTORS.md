@@ -51,3 +51,4 @@
 | [@yugkartik007](https://github.com/yugkartik007) | Mewtwo |
 | [@parvarh26](https://github.com/parvarh26) | Charizard |
 | [@hritikaaaaa](https://github.com/hritikaaaaa) | Mewtwo |
+| [@0x-code-ss](https://github.com/0x-code-ss) | Hoopa |
