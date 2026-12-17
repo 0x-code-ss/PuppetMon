@@ -1,0 +1,56 @@
+STREAM EFFECT PROPOSALS: POKEMON (Game Boy, SameBoy)
+Author: dubeyakshat2511-beep (2402870100005)
+
+=====================================================
+EFFECT 1: HYPER RECOVERY SHIELD
+=====================================================
+Viewer Trigger:
+  Chat command !shield, or the "Hyper Shield" button in the Crowd Control overlay.
+
+In-Game Result:
+  Grants the player's active Pokémon a temporary defensive barrier that halves incoming damage for the next 2 turns.
+
+Conditions & Cooldowns:
+  - Only allowed during active trainer or wild battles.
+  - Not allowed on the title screen, in menus, or during dialogue.
+  - Global cooldown: 45 seconds. Per-viewer cooldown: 3 minutes.
+
+=====================================================
+EFFECT 2: SUDDEN PARALYSIS
+=====================================================
+Viewer Trigger:
+  Chat command !paralyze, or the "Zap Lead" button in the Crowd Control overlay.
+
+In-Game Result:
+  Inflicts paralysis status on the lead Pokémon mid-fight, reducing its speed and giving it a chance to skip turns.
+
+Conditions & Cooldowns:
+  - Only allowed during battles when the lead Pokémon does not already have a status condition.
+  - Not allowed during cutscenes or dialogue.
+  - Global cooldown: 75 seconds. Per-viewer cooldown: 8 minutes.
+
+=====================================================
+EFFECT 3: RANDOM ITEM SHUFFLE
+=====================================================
+Viewer Trigger:
+  Chat command !shufflebag, or the "Item Shuffle" button in the Crowd Control overlay.
+
+In-Game Result:
+  Swaps the quantities of two random items in the player's Bag inventory, causing delightful inventory chaos.
+
+Conditions & Cooldowns:
+  - Allowed in the overworld or inside Pokémon Centers when the bag menu is closed.
+  - Global cooldown: 120 seconds. Per-viewer cooldown: 10 minutes.
+
+=====================================================
+EFFECT 4: DIALOGUE SPEED BLITZ
+=====================================================
+Viewer Trigger:
+  Chat command !speedup, or the "Turbo Text" button in the Crowd Control overlay.
+
+In-Game Result:
+  Automatically turbo-charges text scrolling speed to maximum for the next 30 seconds, rushing the streamer through NPC conversations.
+
+Conditions & Cooldowns:
+  - Allowed anywhere except during battle sequences.
+  - Global cooldown: 60 seconds. Per-viewer cooldown: 5 minutes.
