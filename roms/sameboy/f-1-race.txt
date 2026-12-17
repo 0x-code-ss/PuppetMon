@@ -1,0 +1,48 @@
+F-1 Race (Game Boy)
+Stream-effect proposals by @shloksangwan
+
+These are design ideas. Memory addresses have not been looked up or tested yet.
+
+Rules for every effect
+- Only during an active race. Blocked on the title screen, menus, the start
+  countdown, the pause screen and the results screen.
+- Only one effect runs at a time. Others wait in a queue of up to 3.
+- If the race ends, the effect stops and normal controls come back at once.
+- The host can turn any effect off.
+
+1. Lights Out Boost
+   Viewer Trigger: !boost
+   In-Game Result: The player's car goes straight to its top speed and holds it
+   for 3 seconds. The player still steers.
+   Conditions: Not while the car is crashed or recovering from a crash.
+   Cooldown: 60 seconds.
+
+2. Safety Car
+   Viewer Trigger: !safetycar
+   In-Game Result: The player's speed is capped at half for 8 seconds while the
+   rivals carry on as normal.
+   Conditions: Not in the first 10 seconds of a race. At most twice per race, so
+   chat cannot make a race impossible to win.
+   Cooldown: 3 minutes.
+
+3. Crossed Wires
+   Viewer Trigger: !swapsteer
+   In-Game Result: Left and right are swapped for 5 seconds.
+   Conditions: A 2-second on-screen warning comes first, so the player can get
+   ready.
+   Cooldown: 2 minutes.
+
+4. Wet Track
+   Viewer Trigger: !rain
+   In-Game Result: The car answers each steering input about a quarter of a
+   second late for 10 seconds, as if the track were slippery.
+   Conditions: Cannot run straight after Crossed Wires. There must be at least 15
+   seconds between the two.
+   Cooldown: 2 minutes.
+
+5. Stuck Throttle
+   Viewer Trigger: !fullthrottle (needs 5 different viewers within 20 seconds)
+   In-Game Result: The accelerator is held down for 6 seconds and the brake does
+   nothing. The player can only steer.
+   Conditions: Not while the car is crashed or recovering from a crash.
+   Cooldown: 4 minutes.
