@@ -1,0 +1,63 @@
+STREAM EFFECT PROPOSALS: POKEMON (Game Boy, SameBoy)
+Author: novaris08
+
+=====================================================
+EFFECT 1: DOUBLE OR NOTHING HP
+=====================================================
+Viewer Trigger:
+  Chat command !doublehp, or the "Double HP" button in the Crowd Control menu.
+
+In-Game Result:
+  The current HP of the player's lead Pokemon is doubled, capped at its maximum HP.
+  The HP bar visibly fills up mid-fight, which can rescue a losing battle.
+
+Conditions & Cooldowns:
+  - Only allowed during a battle, and only if the lead Pokemon has not fainted.
+  - Not allowed on the title screen, in menus, or during dialogue.
+  - Global cooldown: 60 seconds. Per-viewer cooldown: 5 minutes.
+
+=====================================================
+EFFECT 2: SURPRISE POISON
+=====================================================
+Viewer Trigger:
+  Chat command !poison, or the "Poison Lead" button in the Crowd Control menu.
+
+In-Game Result:
+  The lead Pokemon is poisoned mid-fight and loses HP each turn,
+  forcing the streamer to rush the battle or find an Antidote.
+
+Conditions & Cooldowns:
+  - Only allowed during a battle, and only if the lead Pokemon has no
+    status condition already and has not fainted.
+  - Not allowed on the title screen, in menus, or during dialogue.
+  - Global cooldown: 90 seconds. Per-viewer cooldown: 10 minutes.
+
+=====================================================
+EFFECT 3: WILD ENCOUNTER AMBUSH
+=====================================================
+Viewer Trigger:
+  Chat command !wild, or the "Spawn Wild Pokemon" button in the Crowd Control menu.
+
+In-Game Result:
+  A random wild battle starts immediately, even in the middle of a
+  route or cave, interrupting whatever the streamer was doing.
+
+Conditions & Cooldowns:
+  - Only allowed while the player is walking in the overworld.
+  - Not allowed during battles, menus, dialogue, cutscenes, or on the title screen.
+  - Global cooldown: 120 seconds. Per-viewer cooldown: 10 minutes.
+
+=====================================================
+EFFECT 4: PP DRAIN
+=====================================================
+Viewer Trigger:
+  Chat command !drainpp, or the "Drain PP" button in the Crowd Control menu.
+
+In-Game Result:
+  One random move of the lead Pokemon drops to 1 PP,
+  so the streamer's favourite attack may run out at a bad moment.
+
+Conditions & Cooldowns:
+  - Allowed in the overworld or in battle, but not on the title screen or during dialogue.
+  - Only if the chosen move has more than 1 PP.
+  - Global cooldown: 90 seconds. Per-viewer cooldown: 10 minutes.

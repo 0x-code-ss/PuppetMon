@@ -1,0 +1,21 @@
+Game: Pokemon FireRed
+Emulator: mGBA
+Contributor: @iec2026041-dot
+
+
+Effect 1: Poké Ball Panic
+Viewer Trigger: Viewer redeems the BALL_PANIC command.
+In-Game Result: The player loses one randomly selected Poké Ball from their bag.
+Conditions & Cooldowns: Only works outside battles when the player has at least one Poké Ball. Cannot activate during menus or scripted events. Cooldown: 150 seconds.
+
+
+Effect 2: Pokémon Shuffle — Team Randomizer
+Viewer Trigger: Viewer redeems the `POKEMON_SHUFFLE` command.
+In-Game Result: All Pokémon in the player's party are randomly replaced with Pokémon selected from a pool of eligible Pokémon. Their levels are adjusted to match the original Pokémon's levels. The randomized team retains the same number of party slots.
+Conditions & Cooldowns: Only works outside battles and menus. The player's party must contain at least one Pokémon. The effect cannot replace the player's party during scripted events or Pokémon League battles. Cooldown: 300 seconds.
+
+
+Effect 3: Item Lockdown
+Viewer Trigger: Viewer redeems the `ITEM_LOCKDOWN` command.
+In-Game Result: The player is unable to use any items from their Bag throughout the current battle. This includes Potions, Revives, status-healing items, X items, and Poké Balls.
+Conditions & Cooldowns: Only activates during an active Pokémon battle. The restriction remains until the battle ends, even if the player switches Pokémon. It does not consume or remove any items from the Bag. Cooldown: 240 seconds.
