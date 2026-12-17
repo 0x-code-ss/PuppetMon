@@ -1,0 +1,32 @@
+Crowd Control ideas for Pokemon Red/Blue (Game Boy, SameBoy)
+
+Three effects that are chaotic but won't wreck a run. No ROMs, saves,
+or extracted assets, just ideas.
+
+
+1) Second Wind
+   Chat does: types !heal (or clicks "Heal").
+   Result: the lead Pokemon's current HP doubles, capped at max HP.
+   Allowed: only during battle, once the player's turn has started.
+   Not in menus, text boxes, or the Pokemon Center.
+   Cooldown: 30 seconds for the whole chat.
+
+2) Toxic Surprise
+   Chat does: types !poison (or clicks "Poison").
+   Result: the lead Pokemon gets poisoned mid-fight and starts
+   losing HP each turn, and each step in the overworld.
+   Allowed: only during battle, and only if the lead has no status
+   condition and isn't Poison-type.
+   Cooldown: 60 seconds for the whole chat.
+
+3) Rustling Grass
+   Chat does: types !wild (or clicks "Wild Encounter").
+   Result: the next step in tall grass, a cave, or water triggers a
+   wild battle, no matter the usual odds.
+   Allowed: only in the overworld on encounter tiles, never in
+   towns, buildings, menus, or cutscenes.
+   Cooldown: 45 seconds for the whole chat.
+
+
+Note: all effects are skipped on the title screen, during loading,
+and in unskippable cutscenes so nothing gets corrupted.
