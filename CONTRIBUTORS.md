@@ -26,6 +26,8 @@
 | [@Aarav471471](https://github.com/Aarav471471) | Mew |
 | [@vedanshsaxena23](https://github.com/vedanshsaxena23) | Greninja |
 | [@NITISH-027](https://github.com/NITISH-027) | Charizard |
+| [@Pranay207](https://github.com/Pranay207) | Pikachu |
+- **Pravin G** ([@PRAVIN-952006](https://github.com/PRAVIN-952006))
 | [@iampranshusethi](https://github.com/iampranshusethi) | Charizard |
 | [@thenix09](https://github.com/thenix09) | Pikachu |
 | [@sauravkrsingh19](https://github.com/sauravkrsingh19) | Gengar |
