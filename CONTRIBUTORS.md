@@ -32,9 +32,11 @@
 | [basumataryarman2-dotcom](https://github.com/basumataryarman2-dotcom)| Krookodile |
 | [@ValaJay7](https://github.com/ValaJay7) | Blastoise |
 | [@novaris08](https://github.com/novaris08) | Pikachu |
+| [@iec2026041-dot](https://github.com/iec2026041-dot) | Charizard |
 | [@Subham-531](https://github.com/Subham-531) | Pikachu |
 | [@Anugrahsharma72](https://github.com/Anugrahsharma72) |Darkrai|
 | [@shloksangwan](https://github.com/shloksangwan) | Pikachu |
 | [@mann126](https://github.com/mann126) | Infernape |
 | [@yugkartik007](https://github.com/yugkartik007) | Mewtwo |
 | [@parvarh26](https://github.com/parvarh26) | Charizard |
+| [@hritikaaaaa](https://github.com/hritikaaaaa) | Mewtwo |

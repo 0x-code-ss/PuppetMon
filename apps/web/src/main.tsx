@@ -4,6 +4,7 @@ import type {
   SameBoyFactory,
   SameBoyModule,
 } from "../../../packages/sameboy-wasm";
+import { GameScreen } from "./GameScreen";
 import "./style.css";
 
 function load(core: SameBoyModule, bytes: Uint8Array): number {
@@ -96,9 +97,17 @@ function RomPicker() {
   return (
     <>
       <small>PUPPET MON / SAMEBOY</small>
-      <h1>Load a cartridge</h1>
-      <p>Choose a Game Boy or Game Boy Color ROM. It stays on this device.</p>
-      <label>
+      {loaded && core ? (
+        <GameScreen core={core} handle={handle.current} />
+      ) : (
+        <>
+          <h1>Load a cartridge</h1>
+          <p>
+            Choose a Game Boy or Game Boy Color ROM. It stays on this device.
+          </p>
+        </>
+      )}
+      <label hidden={!!loaded}>
         Local ROM (.gb or .gbc)
         <input
           type="file"
