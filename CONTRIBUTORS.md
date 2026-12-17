@@ -33,6 +33,7 @@
 - **Pravin G** ([@PRAVIN-952006](https://github.com/PRAVIN-952006))
 | [@iampranshusethi](https://github.com/iampranshusethi) | Charizard |
 | [@thenix09](https://github.com/thenix09) | Pikachu |
+| [@yhimanshi](https://github.com/yhimanshi) | Pickachu |
 | [@kumarilakshita](https://github.com/kumarilakshita) | Eevee |
 | [@pdmakwana2010](https://github.com/pdmakwana2010) |Mewtwo|
 | [@yugpatni2612-bit](https://github.com/yugpatni2612-bit) | Charizard |
