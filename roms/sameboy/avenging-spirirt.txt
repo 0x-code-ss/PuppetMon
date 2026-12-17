@@ -1,0 +1,26 @@
+Game: Avenging Spirit (Phantasm) - GameBoy (1992)
+Emulator: SameBoy
+
+====================================================================
+CROWD CONTROL PROPOSAL: AVENGING SPIRIT (SAMEBOY)
+====================================================================
+
+1. Forced Eviction! (Eject Ghost from Current Host)
+- Viewer Trigger: Chat command `!evict` or Channel Point Redemption (200 pts)
+- In-Game Result: Immediately forces the player's ghost out of their currently possessed enemy body, leaving them vulnerable in pure ghost form until they possess a new host.
+- Conditions & Cooldowns: Only active while the player is possessing an enemy body during active stage gameplay. Disabled when already in ghost form, during boss intro cutscenes, or on the title/stage-clear screens. Global cooldown of 60 seconds.
+
+2. Body Swap Roulette (Random Host Transformation)
+- Viewer Trigger: Bit Cheer (100 bits) or Overlay Button "Possess Random"
+- In-Game Result: Replaces the player's current possessed character sprite and moveset with a randomly selected enemy type from the current stage (such as a baseball slugger, wizard, gangster, or combat robot) while preserving current HP percentage.
+- Conditions & Cooldowns: Only active during standard stage traversal while possessing a host; disabled during boss fights to prevent soft-locking progression. Global cooldown of 45 seconds; per-user cooldown of 2 minutes.
+
+3. Ectoplasm Surge (Ghost Energy & Host Full Heal)
+- Viewer Trigger: High-tier Channel Point Redemption (400 pts) or Sub Gift trigger
+- In-Game Result: Refills the player's ghost ectoplasm timer to 100% and restores full HP to whichever host body they are currently occupying, accompanied by a healing sound chime.
+- Conditions & Cooldowns: Active anytime during active stage or boss gameplay when either ghost energy or host HP is below 50%. Global cooldown of 2 minutes.
+
+4. Poltergeist Gravity (Low-Gravity Moon Jumps)
+- Viewer Trigger: Chat command `!float` or Chat Poll trigger
+- In-Game Result: Halves vertical gravity for 15 seconds, causing both the player's possessed host and nearby enemies to float higher and fall slowly on every jump.
+- Conditions & Cooldowns: Active during standard platforming sections; disabled during vertical shaft transitions and end-of-stage key doors. Global cooldown of 90 seconds.
