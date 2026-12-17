@@ -1,0 +1,25 @@
+Game: Tetris (1989, Game Boy)
+Emulator: SameBoy
+
+Crowd Control Stream-Effect Proposals
+=====================================
+
+1. Effect: Blind Next-Piece Preview
+- Viewer Trigger: Chat command `!blindnext` or channel-point redemption (150 pts)
+- In-Game Result: Hides the "NEXT" piece preview box on the right side of the HUD for 20 seconds by masking the preview tilemap region, forcing the streamer to react only when each tetromino spawns.
+- Conditions & Cooldowns: Active only during gameplay (disabled on title screen, game-type select, and game-over/high-score screens). Duration: 20 seconds. Global cooldown: 45 seconds.
+
+2. Effect: Instant Gravity Surge (2x Drop Speed)
+- Viewer Trigger: Chat command `!gravity` or bit cheer (50 bits)
+- In-Game Result: Temporarily forces the current level's drop-frame interval to half its normal tick count (effectively doubling downward fall speed) without changing the score multiplier.
+- Conditions & Cooldowns: Active only during active play below Level 15 (preventing soft-locks at kill-screen speeds). Duration: 15 seconds. Global cooldown: 60 seconds; cannot stack with itself.
+
+3. Effect: Junk Row Injection
+- Viewer Trigger: Chat command `!junkrow` or channel-point redemption (300 pts)
+- In-Game Result: Shifts the playfield stack up by one row and inserts a randomized garbage row at the bottom with a single 1-tile gap, matching B-Type garbage-line behavior.
+- Conditions & Cooldowns: Active only when the highest occupied row is at least 4 rows below the top of the well (prevents instant unfair top-outs). Global cooldown: 90 seconds.
+
+4. Effect: I-Piece Blessing (Long-Bar Queue)
+- Viewer Trigger: Chat command `!longbar` or channel-point redemption (250 pts)
+- In-Game Result: Overrides the next-piece generator so the next two spawned tetrominoes are guaranteed to be I-pieces (4-block straight bars), letting chat rescue a risky stack for a Tetris clear.
+- Conditions & Cooldowns: Active only during gameplay; cannot trigger while a piece is currently locking. Global cooldown: 75 seconds.
