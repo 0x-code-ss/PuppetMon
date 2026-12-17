@@ -1,0 +1,69 @@
+1) FULL-HP FLIP
+----------------
+Viewer Trigger:
+  Chat command: !heal
+  Optional redemption: “Full Restore” channel-point reward.
+
+In-Game Result:
+  The player’s current lead Pokémon is restored to its maximum HP instantly. A brief on-screen alert announces which Pokémon got the emergency heal. It does not revive a fainted Pokémon or remove status conditions.
+
+Conditions & Cooldowns:
+  Allowed only while the player is in a trainer or wild battle, and only if the lead Pokémon is conscious.
+  Not allowed on the title screen, in menus, during a transition, or while a battle animation is resolving.
+  Per-viewer cooldown: 5 minutes. Global cooldown: 60 seconds.
+
+2) CHAT-INDUCED POISON
+----------------------
+Viewer Trigger:
+  Chat command: !toxic
+  Optional redemption: “A Little Bad Luck” channel-point reward.
+
+In-Game Result:
+  The player’s active Pokémon is poisoned. If it already has a major status condition, the effect fizzles with a playful message rather than replacing that condition. The battle HUD/status indicator makes the sabotage visible.
+
+Conditions & Cooldowns:
+  Allowed only during a battle, while the player’s active Pokémon is conscious and has no major status condition.
+  Not allowed outside battle, on the title screen, or during a fainting, switching, or move-resolution animation.
+  Per-viewer cooldown: 8 minutes. Global cooldown: 90 seconds.
+
+3) WILD ENCOUNTER AMBUSH
+------------------------
+Viewer Trigger:
+  Chat command: !encounter
+  Optional redemption: “Send Something Into the Grass” channel-point reward.
+
+In-Game Result:
+  Starts a surprise wild encounter using an encounter species valid for the player’s current area. The surprise should use the area’s normal encounter table and level range, so it feels unexpected without dropping an impossible Pokémon into the game.
+
+Conditions & Cooldowns:
+  Allowed only while exploring an outdoor area where wild encounters normally occur, with no active battle, dialogue, menu, or scripted event.
+  Not allowed in towns/buildings without wild encounters, during gym or story sequences, on the title screen, or while the player is surfing/cycling if the integration cannot safely handle that state.
+  Per-viewer cooldown: 10 minutes. Global cooldown: 2 minutes.
+
+4) THE GREAT POKÉ BALL BUTTERFINGERS
+-----------------------------------
+Viewer Trigger:
+  Chat command: !fumble
+  Optional redemption: “Butterfingers” channel-point reward.
+
+In-Game Result:
+  During a wild battle, the next Poké Ball throw is guaranteed to fail, followed by a cheeky message such as “Chat distracted the Trainer!” The effect does not consume a ball; it only changes the throw’s outcome.
+
+Conditions & Cooldowns:
+  Allowed only in a wild battle when the player selects a Poké Ball item. It must not affect trainer battles or any non-capture action.
+  Not allowed after the Pokémon has already been caught, while a ball animation is in progress, or if the player has no Poké Balls.
+  Per-viewer cooldown: 10 minutes. Global cooldown: 2 minutes.
+
+5) SWAP THE LEAD — CHAT CALLS THE SHOTS
+---------------------------------------
+Viewer Trigger:
+  Chat command: !rotate
+  Optional redemption: “Shuffle the Squad” channel-point reward.
+
+In-Game Result:
+  The party order is rotated by one position, moving the current lead Pokémon to the end and bringing the next eligible Pokémon to the front. No Pokémon is deleted, released, or otherwise permanently altered.
+
+Conditions & Cooldowns:
+  Allowed only outside battle, while exploring, and when the party has at least two usable Pokémon.
+  Not allowed in menus, during dialogue, during scripted sequences, on the title screen, or while a movement/transition animation is active.
+  Per-viewer cooldown: 7 minutes. Global cooldown: 90 seconds.
