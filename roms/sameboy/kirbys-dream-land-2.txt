@@ -1,0 +1,27 @@
+Game: Kirby's Dream Land 2
+Emulator: SameBoy
+Contributor: thenix09
+
+Effect 1: Ability Thief
+Viewer Trigger: !steal
+In-Game Result: Kirby loses his current copy ability.
+Conditions: Kirby must have an active copy ability.
+Cooldown: 45 seconds.
+
+Effect 2: Emergency Heal
+Viewer Trigger: !heal
+In-Game Result: Restores two health points without exceeding maximum health.
+Conditions: Kirby must be alive and have missing health.
+Cooldown: 60 seconds.
+
+Effect 3: Reverse Controls
+Viewer Trigger: !reverse
+In-Game Result: Left and right movement controls are swapped for 10 seconds.
+Conditions: Only during active gameplay, not during menus or cutscenes.
+Cooldown: 45 seconds.
+
+Effect 4: Animal Friend Goodbye
+Viewer Trigger: !goodbye
+In-Game Result: Kirby loses his current animal companion.
+Conditions: Kirby must be riding an animal companion during active gameplay.
+Cooldown: 90 seconds.
