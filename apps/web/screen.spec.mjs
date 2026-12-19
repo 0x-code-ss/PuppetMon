@@ -1,5 +1,10 @@
+import crypto from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { counterCartridge, testCartridge } from "./test-cartridge.mjs";
+import {
+  batteryCartridge,
+  counterCartridge,
+  testCartridge,
+} from "./test-cartridge.mjs";
 
 // Read the first contrasting pixel in the top scanline, in native pixels.
 function marker(page) {
@@ -141,4 +146,217 @@ test("pause freezes game state, resume continues it, and reset restarts the ROM"
   // Resuming after reset continues cleanly from the restarted ROM.
   await page.getByRole("button", { name: "Resume" }).click();
   await expect.poll(() => marker(page)).toBeGreaterThan(8);
+});
+
+test("battery save persists in IndexedDB under ROM SHA-256 and restores after full page reload without storing ROM bytes", async ({
+  page,
+}, testInfo) => {
+  const rom = batteryCartridge({ name: "BatteryCounter.gb" });
+  const expectedSha256 = crypto
+    .createHash("sha256")
+    .update(rom.buffer)
+    .digest("hex");
+
+  await page.goto("/");
+  await expect(page.getByLabel("Local ROM")).toBeEnabled();
+  await page.getByLabel("Local ROM").setInputFiles(rom);
+
+  // Fresh boot starts at marker x = 5.
+  await expect.poll(() => marker(page)).toBe(5);
+
+  // Advance gameplay via Button A (Z) twice -> marker moves to 25 and writes SRAM.
+  await page.keyboard.press("z");
+  await expect.poll(() => marker(page)).toBe(15);
+  await page.keyboard.press("z");
+  await expect.poll(() => marker(page)).toBe(25);
+
+  await page.getByRole("button", { name: "Save Battery" }).click();
+  await expect(page.getByTestId("battery-status")).toContainText(
+    "Saved battery data (8 KiB)",
+  );
+
+  // Verify IndexedDB key matches exact ROM SHA-256 and no ROM contents are stored.
+  const idbAudit = await page.evaluate(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const req = indexedDB.open("puppet-mon-saves", 1);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    const tx = db.transaction("battery", "readonly");
+    const records = await new Promise((resolve, reject) => {
+      const req = tx.objectStore("battery").getAll();
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    db.close();
+    return records.map((r) => ({
+      romSha256: r.romSha256,
+      byteLength: r.bytes.byteLength,
+      keys: Object.keys(r).sort(),
+    }));
+  });
+  expect(idbAudit).toEqual([
+    {
+      romSha256: expectedSha256,
+      byteLength: 8192,
+      keys: ["bytes", "romSha256", "updatedAt"],
+    },
+  ]);
+
+  // Reload the page completely and load the same ROM -> must restore SRAM to x=25.
+  await page.reload();
+  await expect(page.getByLabel("Local ROM")).toBeEnabled();
+  await page.getByLabel("Local ROM").setInputFiles(rom);
+
+  await expect(page.getByTestId("battery-status")).toContainText(
+    "Restored battery save",
+  );
+  await expect.poll(() => marker(page)).toBe(25);
+
+  await testInfo.attach("Restored battery save UI", {
+    body: await page.screenshot({ fullPage: true }),
+    contentType: "image/png",
+  });
+});
+
+test("save state captures, isolates per ROM, validates core version/corruption, and loads back to exact gameplay point", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/");
+  await expect(page.getByLabel("Local ROM")).toBeEnabled();
+  await page
+    .getByLabel("Local ROM")
+    .setInputFiles(counterCartridge({ name: "Counter.gb" }));
+
+  // Let counter advance past 6, pause, and capture Save State.
+  await expect.poll(() => marker(page)).toBeGreaterThan(6);
+  await page.getByRole("button", { name: "Pause" }).click();
+  const savedMarker = await marker(page);
+
+  await page.getByRole("button", { name: "Save State" }).click();
+  await expect(page.getByTestId("save-state-status")).toContainText(
+    "Saved state",
+  );
+  await expect(page.getByTestId("save-state-status")).toContainText(
+    "SameBoy v1.0.5",
+  );
+
+  // Resume gameplay well past savedMarker, pause, then Load State without reloading ROM.
+  await page.getByRole("button", { name: "Resume" }).click();
+  await expect.poll(() => marker(page)).toBeGreaterThan(savedMarker + 15);
+  await page.getByRole("button", { name: "Pause" }).click();
+  expect(await marker(page)).toBeGreaterThan(savedMarker + 15);
+
+  await page.getByRole("button", { name: "Load State" }).click();
+  await expect(page.getByTestId("save-state-status")).toContainText(
+    "Loaded saved state (SameBoy v1.0.5)",
+  );
+  const restoredMarker = await marker(page);
+  expect(Math.abs(restoredMarker - savedMarker)).toBeLessThanOrEqual(1);
+
+  await testInfo.attach("Save state status UI", {
+    body: await page.screenshot({ fullPage: true }),
+    contentType: "image/png",
+  });
+
+  // Save state belongs only to the ROM it was created for.
+  await page.getByRole("button", { name: "Unload ROM" }).click();
+  await page.getByLabel("Local ROM").setInputFiles(testCartridge());
+  await expect(page.getByTestId("save-state-status")).toContainText(
+    "No save state stored",
+  );
+  await page.getByRole("button", { name: "Load State" }).click();
+  await expect(page.getByTestId("save-error")).toContainText(
+    "No valid save state found",
+  );
+
+  await page.getByRole("button", { name: "Unload ROM" }).click();
+  await page
+    .getByLabel("Local ROM")
+    .setInputFiles(counterCartridge({ name: "Counter.gb" }));
+  await expect(page.getByTestId("save-state-status")).toContainText(
+    "Save state available",
+  );
+
+  await page.evaluate(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const req = indexedDB.open("puppet-mon-saves", 1);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    const tx = db.transaction("savestate", "readwrite");
+    const store = tx.objectStore("savestate");
+    const all = await new Promise((resolve) => {
+      const req = store.getAll();
+      req.onsuccess = () => resolve(req.result);
+    });
+    for (const rec of all) {
+      store.put({ ...rec, coreVersion: "0.99.0" });
+    }
+    await new Promise((resolve) => {
+      tx.oncomplete = resolve;
+    });
+    db.close();
+  });
+
+  await page.getByRole("button", { name: "Load State" }).click();
+  await expect(page.getByTestId("save-error")).toContainText(
+    "Incompatible SameBoy core version",
+  );
+
+  // Corrupt save-state bytes (with matching version) must produce a useful error.
+  await page.evaluate(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const req = indexedDB.open("puppet-mon-saves", 1);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    const tx = db.transaction("savestate", "readwrite");
+    const store = tx.objectStore("savestate");
+    const all = await new Promise((resolve) => {
+      const req = store.getAll();
+      req.onsuccess = () => resolve(req.result);
+    });
+    for (const rec of all) {
+      store.put({
+        ...rec,
+        coreVersion: "1.0.5",
+        bytes: new Uint8Array([1, 2, 3, 4]),
+      });
+    }
+    await new Promise((resolve) => {
+      tx.oncomplete = resolve;
+    });
+    db.close();
+  });
+
+  await page.getByRole("button", { name: "Load State" }).click();
+  await expect(page.getByTestId("save-error")).toContainText(
+    "Invalid or corrupted save-state data",
+  );
+});
+
+test("reports visible error when browser IndexedDB storage is unavailable", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "indexedDB", {
+      value: undefined,
+      configurable: true,
+    });
+  });
+
+  await page.goto("/");
+  await expect(page.getByLabel("Local ROM")).toBeEnabled();
+  await page
+    .getByLabel("Local ROM")
+    .setInputFiles(batteryCartridge({ name: "BatteryCounter.gb" }));
+
+  await expect(page.getByTestId("save-error")).toContainText(
+    "IndexedDB storage is unavailable",
+  );
+  await page.getByRole("button", { name: "Save State" }).click();
+  await expect(page.getByTestId("save-error")).toContainText(
+    "IndexedDB storage is unavailable",
+  );
 });

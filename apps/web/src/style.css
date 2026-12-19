@@ -165,3 +165,30 @@ kbd {
 [role="status"] {
   overflow-wrap: anywhere;
 }
+.save-panel {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  background: #131d29;
+  border: 1px solid #2b3c4e;
+  border-radius: 0.6rem;
+  display: grid;
+  gap: 0.65rem;
+}
+.save-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.save-meta {
+  font-size: 0.88rem;
+  color: #cedae3;
+}
+.save-label {
+  color: #cedae3;
+}
+.save-value {
+  color: #93eed1;
+  font-weight: 600;
+}

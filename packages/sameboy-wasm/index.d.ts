@@ -15,6 +15,15 @@ export interface SameBoyModule {
   _sb_is_cgb(handle: number): 0 | 1;
   _sb_cgb_flag(handle: number): number;
   _sb_set_model(handle: number, model: number): 0 | 1;
+  _sb_core_version(): number;
+  _sb_save_battery_size(handle: number): number;
+  _sb_get_battery_dirty(handle: number): 0 | 1;
+  _sb_clear_battery_dirty(handle: number): void;
+  _sb_save_battery_to_buffer(handle: number, address: number, length: number): 0 | 1;
+  _sb_load_battery_from_buffer(handle: number, address: number, length: number): 0 | 1;
+  _sb_get_save_state_size(handle: number): number;
+  _sb_save_state_to_buffer(handle: number, address: number, length: number): 0 | 1;
+  _sb_load_state_from_buffer(handle: number, address: number, length: number): 0 | 1;
   _malloc(size: number): number;
   _free(address: number): void;
   HEAPU8: Uint8Array;
