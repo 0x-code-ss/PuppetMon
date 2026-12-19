@@ -233,3 +233,96 @@ void sb_set_key(uint32_t handle, unsigned key, bool pressed)
 {
     if (ready(handle) && key < GB_KEY_MAX) GB_set_key_state(console, (GB_key_t)key, pressed);
 }
+
+const char *sb_core_version(void)
+{
+    return GB_VERSION;
+}
+
+int sb_save_battery_size(uint32_t handle)
+{
+    return ready(handle) ? GB_save_battery_size(console) : 0;
+}
+
+int sb_get_battery_dirty(uint32_t handle)
+{
+    return (ready(handle) && GB_get_battery_dirty(console)) ? 1 : 0;
+}
+
+void sb_clear_battery_dirty(uint32_t handle)
+{
+    if (ready(handle)) GB_clear_battery_dirty(console);
+}
+
+int sb_save_battery_to_buffer(uint32_t handle, uint8_t *buffer, size_t size)
+{
+    if (!ready(handle)) return reject("The console is closed.");
+    int expected = GB_save_battery_size(console);
+    if (expected <= 0) return reject("This cartridge has no battery-backed RAM.");
+    if (!buffer || size < (size_t)expected) {
+        return reject("Battery buffer is smaller than the cartridge RAM size.");
+    }
+    if (GB_save_battery_to_buffer(console, buffer, size) != 0) {
+        return reject("Could not read cartridge battery RAM.");
+    }
+    GB_clear_battery_dirty(console);
+    error = "";
+    return 1;
+}
+
+int sb_load_battery_from_buffer(uint32_t handle, const uint8_t *buffer, size_t size)
+{
+    if (!ready(handle)) return reject("The console is closed.");
+    int expected = GB_save_battery_size(console);
+    if (expected <= 0) return reject("This cartridge has no battery-backed RAM.");
+    if (!buffer || !size) return reject("Battery save data is empty.");
+    if (size > (size_t)expected + 64) {
+        return reject("Battery save size does not match this cartridge.");
+    }
+    GB_load_battery_from_buffer(console, buffer, size);
+    GB_clear_battery_dirty(console);
+    error = "";
+    return 1;
+}
+
+size_t sb_get_save_state_size(uint32_t handle)
+{
+    return ready(handle) ? GB_get_save_state_size(console) : 0;
+}
+
+int sb_save_state_to_buffer(uint32_t handle, uint8_t *buffer, size_t size)
+{
+    if (!ready(handle)) return reject("The console is closed.");
+    size_t required = GB_get_save_state_size(console);
+    if (!required || !buffer || size < required) {
+        return reject("Save-state buffer is too small.");
+    }
+    GB_save_state_to_buffer(console, buffer);
+    error = "";
+    return 1;
+}
+
+int sb_load_state_from_buffer(uint32_t handle, const uint8_t *buffer, size_t length)
+{
+    if (!ready(handle)) return reject("The console is closed.");
+    if (!buffer || length < sizeof(uint32_t)) {
+        return reject("Save state is empty or invalid.");
+    }
+    GB_model_t state_model = 0;
+    if (GB_get_state_model_from_buffer(buffer, length, &state_model) != 0) {
+        return reject("Invalid or corrupted save-state data.");
+    }
+    uint32_t magic = 0;
+    __builtin_memcpy(&magic, buffer, sizeof(magic));
+    if (magic == GB_state_magic() && length < GB_get_save_state_size_no_bess(console)) {
+        return reject("Truncated or incompatible SameBoy save state.");
+    }
+    if (GB_load_state_from_buffer(console, buffer, length) != 0) {
+        return reject("Incompatible or corrupted save state for this console.");
+    }
+    GB_set_rgb_encode_callback(console, rgba);
+    GB_set_pixels_output(console, pixels);
+    last_frame_ns = 0;
+    error = "";
+    return 1;
+}

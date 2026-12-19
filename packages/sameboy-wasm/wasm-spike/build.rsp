@@ -23,7 +23,7 @@
 ../../sameboy/Core/workboy.c
 --no-entry
 ../wrapper.c
--sEXPORTED_FUNCTIONS=_sb_create,_sb_destroy,_sb_get_last_error,_sb_load_rom,_sb_reset,_sb_width,_sb_height,_sb_frame_rate,_sb_frame_duration_ms,_sb_frame,_sb_set_key,_sb_model,_sb_detected_model,_sb_is_cgb,_sb_cgb_flag,_sb_set_model,_malloc,_free
+-sEXPORTED_FUNCTIONS=_sb_create,_sb_destroy,_sb_get_last_error,_sb_load_rom,_sb_reset,_sb_width,_sb_height,_sb_frame_rate,_sb_frame_duration_ms,_sb_frame,_sb_set_key,_sb_model,_sb_detected_model,_sb_is_cgb,_sb_cgb_flag,_sb_set_model,_sb_core_version,_sb_save_battery_size,_sb_get_battery_dirty,_sb_clear_battery_dirty,_sb_save_battery_to_buffer,_sb_load_battery_from_buffer,_sb_get_save_state_size,_sb_save_state_to_buffer,_sb_load_state_from_buffer,_malloc,_free
 -sEXPORTED_RUNTIME_METHODS=HEAPU8,UTF8ToString
 -sINITIAL_MEMORY=33554432
 -sALLOW_MEMORY_GROWTH

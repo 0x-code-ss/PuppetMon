@@ -43,6 +43,12 @@ test("the wrapper releases its console, exposes timing/model APIs, and rejects s
     const rate = core._sb_frame_rate(second);
     core._sb_frame(second);
     const frameMs = core._sb_frame_duration_ms(second);
+    const coreVersion = core.UTF8ToString(core._sb_core_version());
+    const stateSize = core._sb_get_save_state_size(second);
+    const statePtr = core._malloc(stateSize);
+    const savedState = core._sb_save_state_to_buffer(second, statePtr, stateSize);
+    const loadedState = core._sb_load_state_from_buffer(second, statePtr, stateSize);
+    core._free(statePtr);
 
     core._sb_destroy(second);
     return {
@@ -55,23 +61,36 @@ test("the wrapper releases its console, exposes timing/model APIs, and rejects s
       loaded,
       rate,
       frameMs,
+      coreVersion,
+      stateSize,
+      savedState,
+      loadedState,
     };
   });
   console.log("Wrapper exports", result.exports.join(", "));
   expect(result.exports).toEqual([
     "_sb_cgb_flag",
+    "_sb_clear_battery_dirty",
+    "_sb_core_version",
     "_sb_create",
     "_sb_destroy",
     "_sb_detected_model",
     "_sb_frame",
     "_sb_frame_duration_ms",
     "_sb_frame_rate",
+    "_sb_get_battery_dirty",
     "_sb_get_last_error",
+    "_sb_get_save_state_size",
     "_sb_height",
     "_sb_is_cgb",
+    "_sb_load_battery_from_buffer",
     "_sb_load_rom",
+    "_sb_load_state_from_buffer",
     "_sb_model",
     "_sb_reset",
+    "_sb_save_battery_size",
+    "_sb_save_battery_to_buffer",
+    "_sb_save_state_to_buffer",
     "_sb_set_key",
     "_sb_set_model",
     "_sb_width",
@@ -87,6 +106,10 @@ test("the wrapper releases its console, exposes timing/model APIs, and rejects s
   expect(result.rate).toBeLessThan(60.5);
   expect(result.frameMs).toBeGreaterThan(16);
   expect(result.frameMs).toBeLessThan(17.5);
+  expect(result.coreVersion).toBe("1.0.5");
+  expect(result.stateSize).toBeGreaterThan(0);
+  expect(result.savedState).toBe(1);
+  expect(result.loadedState).toBe(1);
 });
 
 test("detects DMG and CGB models from ROM headers, shows model in UI, and supports model override", async ({

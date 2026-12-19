@@ -1,5 +1,14 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { SameBoyModule } from "../../../packages/sameboy-wasm";
+import {
+  captureSaveStateFromCore,
+  getPinnedCoreVersion,
+  loadSaveStateRecord,
+  readBatteryBytesFromCore,
+  restoreSaveStateIntoCore,
+  storeBatterySave,
+  storeSaveStateRecord,
+} from "./saveStorage";
 
 // SameBoy GB_model_t constants from Core/model.h.
 export const MODEL_DMG_B = 0x002;
@@ -27,34 +36,143 @@ function compatibilityLabel(cgbFlag: number): string {
   return "DMG";
 }
 
+function formatByteSize(bytes: number): string {
+  if (bytes >= 1024) return `${(bytes / 1024).toFixed(bytes % 1024 === 0 ? 0 : 1)} KiB`;
+  return `${bytes} B`;
+}
+
 export function GameScreen({
   core,
   handle,
+  romSha256,
+  initialBatteryStatus = "",
+  initialStorageError = "",
+  initialHasSaveState = false,
 }: {
   core: SameBoyModule;
   handle: number;
+  romSha256: string;
+  initialBatteryStatus?: string;
+  initialStorageError?: string;
+  initialHasSaveState?: boolean;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const heldRef = useRef<Set<number>>(new Set());
+  const batterySaveInFlight = useRef<Promise<void> | null>(null);
   const modelSelectId = useId();
-
-  const [paused, setPaused] = useState(false);
-  const [resetVersion, setResetVersion] = useState(0);
-  const [activeModel, setActiveModel] = useState(() => core._sb_model(handle));
-  const [controlError, setControlError] = useState("");
 
   const width = core._sb_width(handle);
   const height = core._sb_height(handle);
   const detectedModel = core._sb_detected_model(handle);
   const cgbFlag = core._sb_cgb_flag(handle);
   const cgbOnly = cgbFlag === 0xc0;
+  const hasBattery = core._sb_save_battery_size(handle) > 0;
+  const coreVersion = getPinnedCoreVersion(core);
+
+  const [paused, setPaused] = useState(false);
+  const [resetVersion, setResetVersion] = useState(0);
+  const [activeModel, setActiveModel] = useState(() => core._sb_model(handle));
+  const [controlError, setControlError] = useState("");
+  const [batteryStatus, setBatteryStatus] = useState(() =>
+    hasBattery
+      ? initialBatteryStatus || "Battery RAM ready"
+      : "No battery-backed RAM",
+  );
+  const [saveStateStatus, setSaveStateStatus] = useState(() =>
+    initialHasSaveState
+      ? `Save state available (SameBoy v${coreVersion})`
+      : "No save state stored",
+  );
+  const [storageError, setStorageError] = useState(initialStorageError);
+  const [saveBusy, setSaveBusy] = useState(false);
 
   useEffect(() => {
     setPaused(false);
     setControlError("");
     setActiveModel(core._sb_model(handle));
     setResetVersion(0);
-  }, [core, handle]);
+    setBatteryStatus(
+      hasBattery
+        ? initialBatteryStatus || "Battery RAM ready"
+        : "No battery-backed RAM",
+    );
+    setSaveStateStatus(
+      initialHasSaveState
+        ? `Save state available (SameBoy v${coreVersion})`
+        : "No save state stored",
+    );
+    setStorageError(initialStorageError);
+  }, [
+    core,
+    handle,
+    romSha256,
+    hasBattery,
+    coreVersion,
+    initialBatteryStatus,
+    initialHasSaveState,
+    initialStorageError,
+  ]);
+
+  const flushBatterySave = useCallback(
+    async (force = false) => {
+      if (!hasBattery || !handle) return;
+      if (batterySaveInFlight.current) {
+        await batterySaveInFlight.current;
+        return;
+      }
+      if (!force && !core._sb_get_battery_dirty(handle)) return;
+
+      const task = (async () => {
+        try {
+          const bytes = readBatteryBytesFromCore(core, handle);
+          if (!bytes) return;
+          await storeBatterySave(romSha256, bytes);
+          setStorageError("");
+          setBatteryStatus(
+            `Saved battery data (${formatByteSize(bytes.byteLength)})`,
+          );
+        } catch (reason) {
+          setStorageError(
+            reason instanceof Error
+              ? reason.message
+              : "Could not save cartridge battery data.",
+          );
+        }
+      })();
+
+      batterySaveInFlight.current = task;
+      try {
+        await task;
+      } finally {
+        if (batterySaveInFlight.current === task) {
+          batterySaveInFlight.current = null;
+        }
+      }
+    },
+    [core, handle, romSha256, hasBattery],
+  );
+
+  useEffect(() => {
+    if (!hasBattery) return;
+    const interval = window.setInterval(() => {
+      void flushBatterySave(false);
+    }, 500);
+    const onHide = () => {
+      if (document.visibilityState === "hidden") {
+        void flushBatterySave(false);
+      }
+    };
+    const onPageHide = () => {
+      void flushBatterySave(false);
+    };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, [hasBattery, flushBatterySave]);
 
   const releaseAllKeys = useCallback(() => {
     for (const key of heldRef.current) core._sb_set_key(handle, key, 0);
@@ -76,9 +194,17 @@ export function GameScreen({
     context.putImageData(frame, 0, 0);
   }, [core, handle, width, height]);
 
+  function handleTogglePause() {
+    if (!paused) {
+      void flushBatterySave(false);
+    }
+    setPaused((p) => !p);
+  }
+
   function handleReset() {
     setControlError("");
     releaseAllKeys();
+    void flushBatterySave(false);
     if (!core._sb_reset(handle)) {
       setControlError(core.UTF8ToString(core._sb_get_last_error()));
       return;
@@ -94,6 +220,7 @@ export function GameScreen({
   function handleModelChange(nextModel: number) {
     setControlError("");
     releaseAllKeys();
+    void flushBatterySave(false);
     if (!core._sb_set_model(handle, nextModel)) {
       setControlError(core.UTF8ToString(core._sb_get_last_error()));
       return;
@@ -103,6 +230,54 @@ export function GameScreen({
       renderSingleFrame();
     } else {
       setResetVersion((v) => v + 1);
+    }
+  }
+
+  async function handleSaveState() {
+    if (saveBusy) return;
+    setStorageError("");
+    setSaveBusy(true);
+    try {
+      const record = captureSaveStateFromCore(core, handle, romSha256);
+      await storeSaveStateRecord(record);
+      setSaveStateStatus(
+        `Saved state (${formatByteSize(record.bytes.byteLength)}, SameBoy v${record.coreVersion})`,
+      );
+      if (hasBattery && core._sb_get_battery_dirty(handle)) {
+        await flushBatterySave(false);
+      }
+    } catch (reason) {
+      setStorageError(
+        reason instanceof Error ? reason.message : "Could not save emulator state.",
+      );
+    } finally {
+      setSaveBusy(false);
+    }
+  }
+
+  async function handleLoadState() {
+    if (saveBusy) return;
+    setStorageError("");
+    setSaveBusy(true);
+    try {
+      const record = await loadSaveStateRecord(romSha256);
+      restoreSaveStateIntoCore(core, handle, record, romSha256);
+      releaseAllKeys();
+      setActiveModel(core._sb_model(handle));
+      if (paused) {
+        renderSingleFrame();
+      } else {
+        setResetVersion((v) => v + 1);
+      }
+      setSaveStateStatus(
+        `Loaded saved state (SameBoy v${coreVersion})`,
+      );
+    } catch (reason) {
+      setStorageError(
+        reason instanceof Error ? reason.message : "Could not load emulator state.",
+      );
+    } finally {
+      setSaveBusy(false);
     }
   }
 
@@ -232,7 +407,7 @@ export function GameScreen({
           <button
             type="button"
             aria-pressed={paused}
-            onClick={() => setPaused((p) => !p)}
+            onClick={handleTogglePause}
           >
             {paused ? "Resume" : "Pause"}
           </button>
@@ -242,7 +417,59 @@ export function GameScreen({
         </div>
       </div>
 
+      <section className="save-panel" aria-label="Battery and save state">
+        <div className="save-row">
+          <div className="save-meta">
+            <span className="save-label">Battery Save:</span>{" "}
+            <span className="save-value" data-testid="battery-status">
+              {batteryStatus}
+            </span>
+          </div>
+          {hasBattery && (
+            <button
+              type="button"
+              className="secondary"
+              disabled={saveBusy}
+              onClick={() => void flushBatterySave(true)}
+            >
+              Save Battery
+            </button>
+          )}
+        </div>
+
+        <div className="save-row">
+          <div className="save-meta">
+            <span className="save-label">Save State:</span>{" "}
+            <span className="save-value" data-testid="save-state-status">
+              {saveStateStatus}
+            </span>
+          </div>
+          <div className="action-buttons">
+            <button
+              type="button"
+              disabled={saveBusy}
+              onClick={() => void handleSaveState()}
+            >
+              Save State
+            </button>
+            <button
+              type="button"
+              className="secondary"
+              disabled={saveBusy}
+              onClick={() => void handleLoadState()}
+            >
+              Load State
+            </button>
+          </div>
+        </div>
+      </section>
+
       {controlError && <p role="alert">{controlError}</p>}
+      {storageError && (
+        <p role="alert" data-testid="save-error">
+          {storageError}
+        </p>
+      )}
 
       <div id="controls">
         <span>
