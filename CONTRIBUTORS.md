@@ -56,3 +56,4 @@
 | [@iec-bits](https://github.com/iec-bits) |Greninja|
 | [@PVithesh](https://github.com/PVithesh) | Charizard |
 | [@SsooumyaGodghate](https://github.com/SsooumyaGodghate) | Giratina|
+| [@partyybhaa](https://github.com/partyybhaa) | Snorlax |
