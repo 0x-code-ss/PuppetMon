@@ -1,0 +1,21 @@
+
+
+## Crowd Control stream-effect ideas for a rom hack pokemon red chapter (0x-code-ss):--
+
+## 1.
+
+-  Viewer Trigger: chat types !cap 
+-  In-Game Result: Mid game reduces the level the pokemon randomly in his party by 20 levels
+-  Conditions & Cooldowns: can only be spammed 5 times in 2 hours.
+
+## 2.
+
+- Viewer Trigger: chat types !oops
+- In-Game Result: The streamer drops 3 most valuable item from his inventory 
+- Conditions & Cooldowns: only applicable 5 times through out the whole stream and cannot be used in beggining 1 hour
+
+## 3.
+
+- Viewer Trigger:cmd !annoy
+- In-Game Result: It makes all the npc battles mandatory again at all stops also increases their levels and strategies according to what stage the streamer is in the game
+- Conditions & Cooldowns: can only be spammed around region where there are npcs
